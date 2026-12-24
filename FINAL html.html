@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeamCrazy Media - Welcome to the World Musicians Camp</title>
+<meta name="description" content="TeamCrazy Media — World Musicians Camp. Stream and share music videos, audio tracks, artist profiles, podcasts, and community programs.">
+<meta name="keywords" content="TeamCrazy Media, World Musicians Camp, music streaming, music videos, audio tracks, podcasts, independent artists">
+<meta name="robots" content="index, follow">
+
+<!-- Open Graph / Social Preview Tags -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TeamCrazy Media">
+<meta property="og:title" content="TeamCrazy Media — World Musicians Camp">
+<meta property="og:description" content="Stream and share music videos, audio tracks, artist profiles, podcasts, and community programs.">
+<meta property="og:url" content="https://your-live-domain.example/">
+
+<!-- Twitter / X Card Tags -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="TeamCrazy Media — World Musicians Camp">
+<meta name="twitter:description" content="Stream and share music videos, audio tracks, artist profiles, podcasts, and community programs.">
+<style>
+:root{
+  --bg:#0b0b0b;
+  --panel:#181818;
+  --panel-2:#121212;
+  --card-inner:#202020;
+  --text:#ffffff;
+  --muted:#bbbbbb;
+  --meta:#888888;
+  --border:#282828;
+  --accent:#e60000;
+  --font-scale:1;
+}
+body.light-mode{
+  --bg:#f4f5f7;
+  --panel:#ffffff;
+  --panel-2:#ebebef;
+  --card-inner:#f0f1f4;
+  --text:#111111;
+  --muted:#444444;
+  --meta:#666666;
+  --border:#d6d8de;
+  --accent:#d40000;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:var(--bg);color:var(--text);padding-bottom:96px;font-size:calc(14px * var(--font-scale));transition:background .25s ease,color .25s ease}
+header{background:var(--panel-2);border-bottom:2px solid var(--accent);padding:12px 15px;text-align:center;position:sticky;top:0;z-index:15}
+header h1{font-size:calc(20px * var(--font-scale));color:var(--text)}
+header p{font-size:calc(11px * var(--font-scale));color:var(--meta);margin-top:2px}
+
+.utility-bar{display:flex;gap:6px;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.utility-group{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.util-btn{padding:6px 10px;border-radius:14px;border:1px solid var(--border);background:var(--card-inner);color:var(--text);cursor:pointer;font-size:calc(11px * var(--font-scale));display:inline-flex;align-items:center;gap:4px;font-weight:bold}
+.util-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.util-select{width:auto;padding:5px 8px;margin:0;border-radius:14px;font-size:calc(11px * var(--font-scale));background:var(--card-inner);color:var(--text);border:1px solid var(--border)}
+
+.notif-drawer{margin:10px 15px 0;background:var(--panel);border:1px solid var(--accent);border-radius:14px;padding:12px}
+.notif-entry{padding:8px 0;border-bottom:1px solid var(--border);font-size:calc(12px * var(--font-scale));color:var(--muted)}
+.notif-entry:last-child{border-bottom:none}
+
+.topbar{display:flex;gap:8px;justify-content:center;padding:10px;align-items:center;flex-wrap:wrap;background:var(--panel-2);border-bottom:1px solid var(--border)}
+.topbar button{padding:7px 13px;border-radius:20px;border:1px solid var(--border);background:var(--card-inner);color:var(--text);cursor:pointer;font-size:calc(12px * var(--font-scale))}
+.topbar button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.page{display:none;padding:15px}
+.page.active{display:block}
+.page h2{margin-bottom:12px;font-size:calc(17px * var(--font-scale));border-left:4px solid var(--accent);padding-left:10px}
+.card{background:var(--panel);border-radius:14px;padding:12px;margin-bottom:12px;border:1px solid var(--border);transition:border-color .3s,box-shadow .3s}
+.card.highlighted{border-color:#ff3b3b;box-shadow:0 0 0 2px rgba(255,59,59,.35)}
+.card h3{margin:4px 0;font-size:calc(15px * var(--font-scale))}
+.card p{font-size:calc(13px * var(--font-scale));color:var(--muted);line-height:1.4}
+.meta{font-size:calc(11px * var(--font-scale));color:var(--meta);margin-top:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btn{background:var(--accent);color:#fff;border:none;padding:8px 14px;border-radius:20px;margin:8px 4px 0 0;cursor:pointer;font-size:calc(12px * var(--font-scale));display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:bold}
+.btn2{background:var(--card-inner);color:var(--text);border:1px solid var(--border);padding:8px 12px;border-radius:20px;margin:8px 4px 0 0;cursor:pointer;font-size:calc(12px * var(--font-scale));display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+
+.icon-btn{background:var(--card-inner);color:var(--text);border:1px solid var(--border);width:44px;height:44px;border-radius:14px;margin:8px 4px 0 0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .15s ease,border-color .15s ease,background .15s ease}
+.icon-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.icon-btn svg{width:22px;height:22px;fill:currentColor}
+.icon-btn.danger:hover{border-color:#ff4d4d;color:#ff6b6b}
+.icon-btn.sm{width:36px;height:36px;border-radius:11px;margin:0}
+.icon-btn.sm svg{width:18px;height:18px}
+.inline-ico{width:14px;height:14px;fill:currentColor;vertical-align:middle;display:inline-block}
+
+.btn-ok{background:#1e8449;color:#fff;border:none;padding:8px 14px;border-radius:20px;margin:6px 6px 0 0;cursor:pointer;font-size:calc(12px * var(--font-scale));display:inline-flex;align-items:center;gap:5px}
+.btn-follow{background:var(--card-inner);border:1px solid var(--accent);color:#ff4d4d;width:40px;height:40px;border-radius:50%;margin:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.btn-follow svg{width:20px;height:20px;fill:currentColor}
+.btn-follow.following{background:#1a3d24;border-color:#2ecc71;color:#2ecc71}
+
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border-radius:10px;border:1px solid var(--border);background:var(--card-inner);color:var(--text);font-size:calc(14px * var(--font-scale))}
+input[type="file"]{padding:8px;font-size:calc(12px * var(--font-scale))}
+video,iframe{width:100%;margin-top:8px;border-radius:10px;background:#000}
+iframe{height:215px;border:1px solid var(--border)}
+
+.provider-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 10px}
+.provider-btn{padding:8px 6px;border-radius:12px;border:1px solid var(--border);background:var(--card-inner);color:var(--text);font-size:calc(11px * var(--font-scale));font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
+.provider-btn:hover{border-color:var(--accent)}
+
+.brand-row{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.brand-btn{width:46px;height:46px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:1px solid var(--border);background:var(--card-inner);color:var(--text);cursor:pointer;transition:transform .15s ease,border-color .15s ease}
+.brand-btn:hover{transform:translateY(-2px);border-color:#ff4d4d}
+.brand-btn svg{width:24px;height:24px;fill:currentColor}
+.brand-fb{color:#1877f2}
+.brand-wa{color:#25d366}
+.brand-ig{color:#e1306c}
+.brand-tt{color:var(--text)}
+.brand-yt{color:#ff0000}
+.brand-x{color:var(--text)}
+
+.am-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.am-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--card-inner);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.am-artist-meta{flex:1;min-width:0}
+.am-artist-name{font-size:calc(13px * var(--font-scale));font-weight:bold;color:var(--text);cursor:pointer}
+.am-artist-name:hover{color:#ff5555;text-decoration:underline}
+.am-feat{color:#ffaa00;font-weight:bold;cursor:pointer}
+.am-row{display:flex;gap:10px;align-items:center;margin-top:6px}
+.am-art{width:76px;height:76px;border-radius:10px;object-fit:cover;background:var(--card-inner);border:1px solid var(--border);flex-shrink:0}
+.am-body{flex:1;min-width:0}
+.am-player{display:flex;align-items:center;gap:8px;background:var(--panel-2);border:1px solid var(--border);border-radius:24px;padding:6px 10px;margin-top:6px;flex-wrap:wrap}
+.am-play-btn{width:38px;height:38px;border-radius:50%;border:none;background:var(--accent);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.am-play-btn svg{width:18px;height:18px;fill:currentColor}
+.am-progress{flex:1;min-width:110px;height:5px;accent-color:var(--accent);cursor:pointer;margin:0;padding:0;background:transparent}
+.am-time{font-size:calc(11px * var(--font-scale));color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.am-state-pill{font-size:calc(10px * var(--font-scale));padding:3px 8px;border-radius:10px;background:var(--card-inner);color:#ff7777;border:1px solid var(--border)}
+.am-speed{width:auto;padding:4px 8px;margin:0;font-size:calc(11px * var(--font-scale));border-radius:10px;background:var(--card-inner);border:1px solid var(--border)}
+
+.fb-profile{background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.fb-cover{height:76px;background:linear-gradient(120deg,#7a0000,#1f1f1f);position:relative}
+.fb-header{padding:0 14px 14px;display:flex;flex-direction:column;gap:8px}
+.fb-avatar-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:-30px}
+.fb-avatar{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--panel);background:var(--card-inner);display:flex;align-items:center;justify-content:center;font-size:26px}
+.yt-list{padding:0 14px 14px;border-top:1px solid var(--border)}
+.yt-item{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);cursor:pointer}
+.yt-thumb{width:84px;height:52px;border-radius:8px;object-fit:cover;background:var(--card-inner);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.yt-info{flex:1;min-width:0}
+.yt-title{font-size:calc(13px * var(--font-scale));font-weight:bold;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.transfer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.84);backdrop-filter:blur(4px);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px}
+.transfer-card{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:22px;width:100%;max-width:350px;text-align:center}
+.transfer-ico{width:54px;height:54px;border-radius:50%;background:rgba(230,0,0,.16);border:2px solid var(--accent);color:#ff4d4d;display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px;animation:pulseGlow 1.1s infinite ease-in-out}
+.transfer-ico svg{width:28px;height:28px;fill:currentColor}
+.transfer-title{font-size:calc(15px * var(--font-scale));font-weight:bold;margin-bottom:4px}
+.transfer-sub{font-size:calc(12px * var(--font-scale));color:var(--muted);margin-bottom:10px}
+.progress-track{width:100%;height:9px;background:var(--card-inner);border-radius:999px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;width:0%;background:var(--accent);transition:width .25s ease}
+@keyframes pulseGlow{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(230,0,0,.4)}50%{transform:scale(1.06);box-shadow:0 0 18px rgba(230,0,0,.55)}}
+
+.preview-box{display:flex;align-items:center;gap:10px;margin:4px 0 8px}
+.preview-thumb{width:54px;height:54px;border-radius:8px;object-fit:cover;border:1px solid var(--border);background:var(--card-inner)}
+.preview-avatar{width:46px;height:46px;border-radius:50%;object-fit:cover;border:1px solid var(--border);background:var(--card-inner)}
+
+/* Facebook-style comments */
+.comments-box{margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.comment-item{display:flex;gap:8px;align-items:flex-start;background:transparent;border:none;padding:4px 0;margin-top:8px;font-size:calc(12px * var(--font-scale))}
+.comment-dot{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:bold;display:flex;align-items:center;justify-content:center;flex-shrink:0;text-transform:uppercase}
+.comment-thread{flex:1;min-width:0}
+.comment-bubble{background:var(--card-inner);border-radius:16px;padding:8px 12px;display:inline-block;max-width:100%;word-break:break-word}
+.comment-bubble strong{color:var(--text);font-size:calc(12px * var(--font-scale));display:block;margin-bottom:2px}
+.comment-text{color:var(--text);font-size:calc(13px * var(--font-scale));line-height:1.35}
+.comment-actions{display:flex;gap:12px;align-items:center;font-size:calc(11px * var(--font-scale));color:var(--meta);margin:3px 0 0 12px;font-weight:bold}
+.comment-actions button{background:none;border:none;color:var(--meta);font-size:inherit;font-weight:bold;cursor:pointer;padding:0}
+.comment-actions button:hover,.comment-actions button.liked{color:#1877f2;text-decoration:underline}
+.comment-form{display:flex;gap:8px;margin-top:8px;align-items:center}
+.comment-form input{margin:0;flex:1;padding:10px 14px;font-size:calc(13px * var(--font-scale));border-radius:20px;background:var(--card-inner)}
+.comment-form button{margin:0;flex-shrink:0}
+
+.recent-chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.chip{background:var(--card-inner);border:1px solid var(--border);color:var(--muted);padding:5px 10px;border-radius:16px;font-size:calc(12px * var(--font-scale));cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--text)}
+.share-panel{background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:10px;margin-top:8px}
+.share-grid{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.source-switch{display:flex;gap:6px;margin:6px 0}
+.source-switch button{flex:1;padding:8px;border-radius:10px;border:1px solid var(--border);background:var(--card-inner);color:var(--muted);font-size:calc(12px * var(--font-scale));cursor:pointer}
+.source-switch button.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:bold}
+.badge{background:var(--accent);padding:2px 8px;border-radius:10px;font-size:10px;color:#fff;display:inline-block;font-weight:bold}
+.badge-green{background:#1e8449}
+.badge-amber{background:#b7950b}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.notice{background:var(--panel);border:1px solid var(--accent);padding:10px;border-radius:10px;margin-bottom:12px;font-size:calc(13px * var(--font-scale));display:flex;align-items:center;justify-content:space-between;gap:8px}
+.empty{color:var(--meta);text-align:center;padding:24px 10px;font-size:calc(13px * var(--font-scale))}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--panel-2);display:flex;border-top:1px solid var(--border);z-index:20}
+nav button{flex:1;padding:10px 4px;background:none;border:none;color:var(--meta);font-size:calc(11px * var(--font-scale));cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap}
+nav button .ico{font-size:18px;line-height:1}
+nav button.active{color:#ff3b3b;font-weight:bold}
+
+#authScreen{position:fixed;inset:0;background:radial-gradient(circle at top,#240606,var(--bg) 65%);z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.welcome-hero{text-align:center;transition:all .9s ease;transform-origin:center}
+.welcome-hero.stage-biggest{transform:scale(1.45);opacity:1}
+.welcome-hero.stage-big{transform:scale(1.18);opacity:.95}
+.welcome-hero.stage-small{transform:scale(1);margin-bottom:16px}
+.welcome-logo{width:68px;height:68px;border-radius:20px;background:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 0 28px rgba(230,0,0,.55);margin-bottom:10px;color:#fff}
+.welcome-hero.stage-small .welcome-logo{width:46px;height:46px;border-radius:14px;font-size:22px;margin-bottom:6px}
+.welcome-title{font-size:18px;font-weight:bold;letter-spacing:.8px;color:var(--text)}
+.welcome-hero.stage-small .welcome-title{font-size:14px;color:var(--muted)}
+.auth-box{background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;width:100%;max-width:420px;transition:opacity .5s ease,transform .5s ease}
+.auth-box.hidden-fade{opacity:0;transform:translateY(14px);pointer-events:none;position:absolute}
+.auth-msg{font-size:12px;margin-top:8px;padding:8px 10px;border-radius:8px;display:none;line-height:1.4}
+.auth-msg.err{background:#3d1616;border:1px solid #e60000;color:#ff9999;display:block}
+.auth-msg.ok{background:#143822;border:1px solid #2ecc71;color:#99f2be;display:block}
+.auth-msg.info{background:#16283d;border:1px solid #3498db;color:#a6d8ff;display:block}
+.auth-footer{margin-top:14px;text-align:center;font-size:11px;color:var(--meta);line-height:1.6}
+.auth-footer a{color:var(--muted);text-decoration:none;margin:0 5px;cursor:pointer}
+.auth-footer a:hover{color:var(--text);text-decoration:underline}
+.info-panel{background:var(--panel-2);border:1px solid var(--border);border-radius:12px;padding:12px;margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5}
+.toast{position:fixed;bottom:102px;left:50%;transform:translateX(-50%);background:var(--panel);border:1px solid #2ecc71;color:#2ecc71;padding:8px 16px;border-radius:20px;font-size:12px;z-index:200;display:none}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<div id="transferOverlay" class="transfer-overlay hidden">
+  <div class="transfer-card">
+    <div id="transferIcon" class="transfer-ico"></div>
+    <div id="transferTitle" class="transfer-title">Processing...</div>
+    <div id="transferSub" class="transfer-sub">Please wait...</div>
+    <div class="progress-track"><div id="transferBar" class="progress-fill"></div></div>
+    <div id="transferPct" class="meta" style="justify-content:center;margin-top:6px;color:var(--text)">0%</div>
+  </div>
+</div>
+
+<div id="authScreen">
+  <div id="welcomeHero" class="welcome-hero stage-biggest">
+    <div class="welcome-logo">🎵</div>
+    <div class="welcome-title">WELCOME TO THE WORLD MUSICIANS CAMP</div>
+  </div>
+
+  <div id="authBox" class="auth-box hidden-fade">
+    <div id="paneEntry">
+      <div class="provider-row">
+        <button type="button" class="provider-btn" onclick="continueWithProvider('Google')">🔵 Google</button>
+        <button type="button" class="provider-btn" onclick="continueWithProvider('Phone')">📱 Phone</button>
+        <button type="button" class="provider-btn" onclick="continueWithProvider('Email')">✉️ Email</button>
+      </div>
+      <button class="btn" style="width:100%;justify-content:center;padding:12px;font-size:14px;margin:0 0 10px" onclick="showAuthPane('signupChoice')">Sign Up</button>
+      <button class="btn2" style="width:100%;justify-content:center;padding:12px;font-size:14px;margin:0" onclick="showAuthPane('login')">Log In</button>
+    </div>
+
+    <div id="paneGooglePick" class="hidden">
+      <h3 style="text-align:center;margin-bottom:6px">Choose Google / Device Email</h3>
+      <p class="meta" style="text-align:center;margin-bottom:8px;justify-content:center">
+        Local files cannot read signed-in browser emails directly. Select a saved device email or enter your real Google/device email below (or connect Google OAuth once hosted on <code>https://</code>).
+      </p>
+      <div id="savedDeviceEmails" class="recent-chips"></div>
+      <input id="googleEmailInput" type="email" placeholder="Enter Google / device email (e.g. name@gmail.com)">
+      <button class="btn" style="width:100%;justify-content:center" onclick="confirmGoogleDeviceEmail()">Continue with This Email</button>
+      <button class="btn2" style="width:100%;justify-content:center" onclick="showAuthPane('entry')">← Back</button>
+    </div>
+
+    <div id="paneEmailVerify" class="hidden">
+      <h3 style="text-align:center;margin-bottom:6px">Verify Real Email</h3>
+      <p class="meta" style="text-align:center;margin-bottom:8px;justify-content:center">
+        Enter a real email address (disposable/fake domains are blocked) to receive a 5-digit verification code.
+      </p>
+      <input id="evName" placeholder="Full Name (for new account)">
+      <input id="evEmail" type="email" placeholder="you@realdomain.com">
+      <input id="evPin" type="text" inputmode="numeric" maxlength="5" placeholder="Your 5-Digit Account Code (e.g. 12345)" oninput="enforceFiveDigitCode(this)">
+      <button type="button" class="btn2" style="width:100%;justify-content:center;margin:4px 0" onclick="sendRealEmailOtp()">Send 5-Digit Verification Code</button>
+      <div id="evCodeBox" class="hidden" style="margin-top:8px">
+        <input id="evCodeInput" type="text" inputmode="numeric" maxlength="5" placeholder="Enter 5-digit code sent to email" oninput="enforceFiveDigitCode(this)">
+        <button type="button" class="btn" style="width:100%;justify-content:center" onclick="verifyRealEmailOtp()">Verify &amp; Continue</button>
+      </div>
+      <button type="button" class="btn2" style="width:100%;justify-content:center;margin-top:8px" onclick="showAuthPane('entry')">← Back</button>
+    </div>
+
+    <div id="paneSignupChoice" class="hidden">
+      <p style="font-size:13px;color:var(--muted);text-align:center;margin-bottom:8px">Choose how you want to join:</p>
+      <div class="provider-row">
+        <button type="button" class="provider-btn" onclick="continueWithProvider('Google')">🔵 Google</button>
+        <button type="button" class="provider-btn" onclick="continueWithProvider('Phone')">📱 Phone</button>
+        <button type="button" class="provider-btn" onclick="continueWithProvider('Email')">✉️ Email</button>
+      </div>
+      <button class="btn" style="width:100%;justify-content:center;padding:12px;margin:0 0 8px" onclick="showAuthPane('signupListener')">🎧 Sign Up as a Listener</button>
+      <button class="btn2" style="width:100%;justify-content:center;padding:12px;margin:0 0 8px" onclick="showAuthPane('adminReq')">🛠️ Request as an Admin</button>
+      <button class="btn2" style="width:100%;justify-content:center;margin:4px 0 0;background:transparent;border:1px solid var(--border)" onclick="showAuthPane('entry')">← Back</button>
+    </div>
+
+    <div id="paneSignupListener" class="hidden">
+      <h3 style="text-align:center;margin-bottom:8px">Listener Sign Up</h3>
+      <input id="suName" placeholder="Full Name">
+      <input id="suIdentifier" placeholder="Real Email or Phone Number">
+      <input id="suPass" type="text" inputmode="numeric" maxlength="5" placeholder="5-Digit Number Code (e.g. 12345)" oninput="enforceFiveDigitCode(this)">
+      <button class="btn" style="width:100%;justify-content:center" onclick="handleListenerSignUp()">Create Account</button>
+      <button class="btn2" style="width:100%;justify-content:center" onclick="showAuthPane('signupChoice')">← Back</button>
+    </div>
+
+    <div id="paneAdminReq" class="hidden">
+      <h3 style="text-align:center;margin-bottom:6px">Request Admin Access</h3>
+      <p class="meta" style="text-align:center;margin-bottom:8px;justify-content:center">Your request appears in <strong>Admin → Settings</strong> for approval.</p>
+      <input id="reqName" placeholder="Full Name">
+      <input id="reqIdentifier" placeholder="Real Email or Phone Number">
+      <input id="reqPass" type="text" inputmode="numeric" maxlength="5" placeholder="5-Digit Number Code (e.g. 54321)" oninput="enforceFiveDigitCode(this)">
+      <textarea id="reqReason" rows="2" placeholder="Why do you want to be an admin?"></textarea>
+      <button class="btn" style="width:100%;justify-content:center" onclick="handleAdminRequest()">Send Admin Request</button>
+      <button class="btn2" style="width:100%;justify-content:center" onclick="showAuthPane('signupChoice')">← Back</button>
+    </div>
+
+    <div id="paneLogin" class="hidden">
+      <h3 style="text-align:center;margin-bottom:8px">Log In</h3>
+      <div class="provider-row">
+        <button type="button" class="provider-btn" onclick="continueWithProvider('Google')">🔵 Google</button>
+        <button type="button" class="provider-btn" onclick="continueWithProvider('Phone')">📱 Phone</button>
+        <button type="button" class="provider-btn" onclick="continueWithProvider('Email')">✉️ Email</button>
+      </div>
+      <input id="loginId" placeholder="Email or Phone Number" value="starter@teamcrazymedia.example">
+      <input id="loginPass" type="text" inputmode="numeric" maxlength="5" placeholder="5-Digit Code" value="12345" oninput="enforceFiveDigitCode(this)">
+      <button class="btn" style="width:100%;justify-content:center" onclick="handleLogin()">Log In</button>
+      <div style="text-align:center;margin-top:10px">
+        <a style="color:#ff7777;font-size:12px;cursor:pointer" onclick="showAuthPane('forgot')">Forgot 5-Digit Code?</a>
+      </div>
+      <p class="meta" style="margin-top:8px;justify-content:center">
+        Starter admin: <strong>starter@teamcrazymedia.example</strong> • 5-digit code: <strong>12345</strong>
+      </p>
+      <button class="btn2" style="width:100%;justify-content:center;margin-top:10px" onclick="showAuthPane('entry')">← Back</button>
+    </div>
+
+    <div id="paneForgot" class="hidden">
+      <h3 style="text-align:center;margin-bottom:6px">Reset 5-Digit Code</h3>
+      <p class="meta" style="text-align:center;margin-bottom:8px;justify-content:center">Enter your registered email or phone number to get a 5-digit code.</p>
+      <input id="fpId" placeholder="Registered Email or Phone Number">
+      <button class="btn2" style="width:100%;justify-content:center;margin:4px 0" onclick="sendResetCode()">Send 5-Digit Code</button>
+      <div id="fpCodeStep" class="hidden" style="margin-top:8px">
+        <input id="fpCodeInput" type="text" inputmode="numeric" maxlength="5" placeholder="Enter 5-digit code" oninput="enforceFiveDigitCode(this)">
+        <input id="fpNewPass" type="text" inputmode="numeric" maxlength="5" placeholder="New 5-digit code" oninput="enforceFiveDigitCode(this)">
+        <button class="btn" style="width:100%;justify-content:center" onclick="confirmResetPassword()">Set New 5-Digit Code</button>
+      </div>
+      <button class="btn2" style="width:100%;justify-content:center;margin-top:8px" onclick="showAuthPane('login')">← Back to Log In</button>
+    </div>
+
+    <div id="authMsg" class="auth-msg"></div>
+
+    <div class="brand-row" aria-label="Share site link">
+      <button type="button" class="brand-btn brand-fb" onclick="shareSiteDirectly('facebook')" title="Share site on Facebook" aria-label="Share site on Facebook">
+        <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
+      </button>
+      <button type="button" class="brand-btn brand-wa" onclick="shareSiteDirectly('whatsapp')" title="Share site on WhatsApp" aria-label="Share site on WhatsApp">
+        <svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.93 11.93 0 0 0 5.84 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.21-3.51-8.42zM12.07 21.84h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.69.97.99-3.6-.24-.37a9.84 9.84 0 0 1-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.9 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>
+      </button>
+      <button type="button" class="brand-btn brand-x" onclick="shareSiteDirectly('x')" title="Share site on X" aria-label="Share site on X">
+        <svg viewBox="0 0 24 24"><path d="M18.24 2H21l-6.56 7.5L22.15 22H16.1l-4.74-6.2L5.95 22H3.18l7.02-8.03L1.85 2h6.21l4.28 5.66L18.24 2zm-1.06 18.2h1.53L7.23 3.7H5.59l11.59 16.5z"/></svg>
+      </button>
+      <button type="button" class="brand-btn" onclick="copySiteLink()" title="Copy site link" aria-label="Copy site link">
+        <svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+      </button>
+    </div>
+
+    <div class="auth-footer">
+      <a onclick="toggleInfoPanel('about')">About &amp; Aims</a> •
+      <a onclick="toggleInfoPanel('privacy')">Privacy &amp; Search Note</a> •
+      <a onclick="toggleInfoPanel('terms')">Terms</a>
+    </div>
+
+    <div id="infoPanel" class="info-panel hidden"></div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="appShell" class="hidden">
+  <header>
+    <h1>🎵 TeamCrazy Media</h1>
+    <p>World Musicians Camp • Streaming • Podcast • Promotion</p>
+  </header>
+
+  <div class="utility-bar" aria-label="App Controls">
+    <div class="utility-group">
+      <button id="btnNotifCentre" type="button" class="util-btn" onclick="toggleNotifDrawer()">🔔 Notifications (<span id="notifBadgeCount">0</span>)</button>
+      <button id="btnThemeToggle" type="button" class="util-btn" onclick="toggleThemeMode()">🌙 Dark Mode</button>
+    </div>
+    <div class="utility-group">
+      <label for="textSizeSelect" class="meta" style="margin:0">Text:</label>
+      <select id="textSizeSelect" class="util-select" onchange="setTextSize(this.value)">
+        <option value="0.9">Small</option>
+        <option value="1" selected>Normal</option>
+        <option value="1.15">Large</option>
+        <option value="1.3">XL</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="notifDrawer" class="notif-drawer hidden">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <strong style="font-size:13px">🔔 Notification Centre</strong>
+      <div class="row">
+        <button type="button" class="util-btn" onclick="requestMediaPermissions()">Allow Alerts</button>
+        <button type="button" class="util-btn" onclick="clearNotifications()">Clear</button>
+      </div>
+    </div>
+    <div id="notifDrawerList"></div>
+  </div>
+
+  <div class="topbar">
+    <span class="meta" id="currentUserBadge" style="color:var(--text)"></span>
+    <button id="btnListener" class="active" onclick="switchMode('listener')">🎧 Listener</button>
+    <button id="btnAdmin" class="hidden" onclick="switchMode('admin')">🛠️ Admin</button>
+    <button onclick="logout()">🚪 Log Out</button>
+  </div>
+
+  <input id="searchBox" style="margin:0 15px 10px;width:calc(100% - 30px)" placeholder="🔍 Search songs, artists, podcasts..." oninput="renderAll()">
+  <div id="notifBar" style="padding:0 15px"></div>
+  <div id="artistProfilePanel" style="padding:0 15px"></div>
+
+  <div id="listener-videos" class="page active">
+    <h2>🎬 Music Videos</h2>
+    <div id="videoList"></div>
+  </div>
+  <div id="listener-audios" class="page">
+    <h2>🎵 Music Audios</h2>
+    <div id="audioList"></div>
+  </div>
+  <div id="listener-podcasts" class="page">
+    <h2>🎙️ Podcasts &amp; Artist Biographies</h2>
+    <div id="podcastList"></div>
+  </div>
+  <div id="listener-programs" class="page">
+    <h2>📺 Pages &amp; Programs</h2>
+    <div id="listenerProgramsList"></div>
+  </div>
+  <div id="listener-promo" class="page">
+    <h2>📩 Report, Promotion &amp; Bookings</h2>
+    <div class="card">
+      <h3>Submit a Report / Feedback</h3>
+      <select id="reportType">
+        <option value="Video">Music Video</option>
+        <option value="Audio">Music Audio</option>
+        <option value="Podcast">Podcast / Biography</option>
+      </select>
+      <input id="reportTitle" placeholder="Title of song / video / podcast">
+      <textarea id="reportMessage" rows="3" placeholder="Your feedback or report..."></textarea>
+      <button class="btn" onclick="submitReport()">Send Report</button>
+    </div>
+    <div class="card">
+      <h3>Request Promotion / Bookings</h3>
+      <p class="meta" id="contactDisplay" style="margin:6px 0"></p>
+      <textarea id="promoMessage" rows="3" placeholder="Include artist name, track title, and links or details..."></textarea>
+      <button class="btn" onclick="submitPromo()">Request Promotion</button>
+    </div>
+  </div>
+
+  <div id="admin-videos" class="page">
+    <h2>🎬 Admin: Music Videos</h2>
+    <div id="adminVideoList"></div>
+  </div>
+  <div id="admin-audios" class="page">
+    <h2>🎵 Admin: Music Audios</h2>
+    <div id="adminAudioList"></div>
+  </div>
+  <div id="admin-post" class="page">
+    <h2>➕ Admin: Post Media</h2>
+    <div class="card">
+      <h3>Upload from Device or Use Link</h3>
+      <select id="postType">
+        <option value="audio">Music Audio</option>
+        <option value="video">Music Video</option>
+        <option value="podcast">Podcast / Artist Biography</option>
+      </select>
+      <input id="postTitle" placeholder="Title (song, video, or podcast episode)">
+
+      <div class="meta" style="color:var(--text);font-weight:bold;margin-top:6px">Recently Used Artists:</div>
+      <div id="recentArtistsChips" class="recent-chips"></div>
+
+      <input id="postArtist" placeholder="Artist Name (e.g., Artist One ft Featured Artist)">
+      <input id="postArtistLocation" placeholder="Artist Location">
+
+      <label class="meta" style="color:var(--text);display:block;margin-top:4px">Artist Profile Picture (file or URL):</label>
+      <input id="postArtistAvatarFile" type="file" accept="image/*" onchange="handleImageFile('avatar')">
+      <input id="postArtistAvatarUrl" placeholder="Or paste Artist Profile Picture URL" oninput="updateAvatarPreview()">
+      <div id="avatarPreviewWrap" class="preview-box hidden">
+        <img id="avatarPreviewImg" class="preview-avatar" alt="Artist preview">
+        <span class="meta">Artist profile picture preview</span>
+      </div>
+
+      <label class="meta" style="color:var(--text);display:block;margin-top:6px">Song / Release Artwork (file or URL):</label>
+      <input id="postArtworkFile" type="file" accept="image/*" onchange="handleImageFile('artwork')">
+      <input id="postArtworkUrl" placeholder="Or paste Song Artwork URL" oninput="updateArtworkPreview()">
+      <div id="artworkPreviewWrap" class="preview-box hidden">
+        <img id="artworkPreviewImg" class="preview-thumb" alt="Artwork preview">
+        <span class="meta">Song artwork preview</span>
+      </div>
+
+      <div class="source-switch">
+        <button id="btnSourceUrl" type="button" class="active" onclick="setSourceMode('url')">🔗 URL</button>
+        <button id="btnSourceFileReal" type="button" class="active" onclick="setSourceMode('file')">📁 Device</button>
+      </div>
+
+      <div id="urlInputBox">
+        <input id="postUrl" placeholder="Paste YouTube, Audiomack, or direct .mp4 / .mp3 URL">
+      </div>
+      <div id="fileInputBox" class="hidden">
+        <input id="postFile" type="file" accept="audio/*,video/*" onchange="handleFilePick()">
+        <p class="meta" id="filePickedInfo">Select an audio or video file from your device.</p>
+      </div>
+
+      <textarea id="postDesc" rows="3" placeholder="Description, artist geography, or lyrics..."></textarea>
+      <button id="btnPublishMedia" class="btn" onclick="postMedia()">
+        <svg class="inline-ico" viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zm0-10h4v6h6v-6h4l-7-7-7 7z"/></svg>
+        Publish
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>Artist Profiles (<span id="artistCount">0</span>)</h3>
+      <div id="artistList"></div>
+    </div>
+  </div>
+
+  <div id="admin-inbox" class="page">
+    <h2>🎙️ Podcasts &amp; Inbox</h2>
+    <div id="adminPodcastList"></div>
+    <h2 style="margin-top:18px">📩 Reports &amp; Promo Requests</h2>
+    <div id="reportsList"></div>
+  </div>
+
+  <div id="admin-settings" class="page">
+    <h2>⚙️ Settings, Pages &amp; Programs</h2>
+    <div class="card">
+      <h3>Manage Pages &amp; Programs (<span id="programCount">0</span>)</h3>
+      <select id="progKind">
+        <option value="Page">Page</option>
+        <option value="Program">Program</option>
+      </select>
+      <input id="progTitle" placeholder="Page or Program Title">
+      <textarea id="progDesc" rows="2" placeholder="Short description..."></textarea>
+      <button class="btn" onclick="addProgram()">+ Add</button>
+      <div id="adminProgramsList" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h3>Pending Admin Requests (<span id="pendingAdminCount">0</span>)</h3>
+      <div id="pendingAdminList"></div>
+    </div>
+    <div class="card">
+      <h3>Approved Admins (<span id="approvedAdminCount">0</span>)</h3>
+      <div id="approvedAdminList"></div>
+    </div>
+    <div class="card">
+      <h3>Platform Info &amp; Contacts</h3>
+      <input id="setSiteName" placeholder="Platform Name">
+      <input id="setTagline" placeholder="Tagline">
+      <input id="setEmail" placeholder="Contact Email">
+      <input id="setPhone" placeholder="Contact Phone / WhatsApp">
+      <button class="btn" onclick="saveSettings()">Save</button>
+      <button class="btn2" onclick="resetDemoData()">Reset</button>
+    </div>
+  </div>
+
+  <nav id="bottomNav"></nav>
+</div>
+
+<script>
+const STORAGE_KEY = "tcm_state_v13";
+const SESSION_KEY = "tcm_session_v13";
+const DEVICE_EMAILS_KEY = "tcm_device_emails_v13";
+const STARTER_ADMIN_EMAIL = "starter@teamcrazymedia.example";
+const STARTER_ADMIN_CODE = "12345";
+const NORMAL_DURATION_MS = 6500;
+const LONG_DURATION_MS = 12000;
+const LOGIN_LOAD_MS = 30000;
+
+const REAL_AUTH_CONFIG = {
+  googleClientId: "",
+  sendEmailOtpEndpoint: ""
+};
+
+const BLOCKED_FAKE_DOMAINS = new Set([
+  "example.com", "example.org", "example.net", "test.com", "fake.com",
+  "mailinator.com", "tempmail.com", "10minutemail.com", "guerrillamail.com",
+  "throwaway.email", "yopmail.com", "fakemail.net", "invalid.com", "none.com"
+]);
+
+const DEFAULT_DATA = {
+  settings: {
+    siteName: "TeamCrazy Media",
+    tagline: "World Musicians Camp • Streaming • Podcast • Promotion",
+    email: STARTER_ADMIN_EMAIL,
+    phone: "+265 000 000 000",
+    theme: "dark",
+    fontScale: "1"
+  },
+  users: [
+    { name: "Starter Admin", email: STARTER_ADMIN_EMAIL, phone: "", password: STARTER_ADMIN_CODE, role: "admin", isStarter: true, verified: true }
+  ],
+  adminRequests: [],
+  artists: [
+    { name: "Lil Crazy", location: "Blantyre", avatar: "", bio: "Rising artist sharing everyday stories and street melodies.", followers: 12 },
+    { name: "Maya Beats", location: "Lilongwe", avatar: "", bio: "Producer and vocalist blending Afro-pop with acoustic vibes.", followers: 28 }
+  ],
+  recentArtists: ["Maya Beats", "Lil Crazy"],
+  followed: [],
+  notifications: ["Welcome to TeamCrazy Media!"],
+  programs: [
+    { id: 1, kind: "Program", title: "Weekly Top 10", desc: "Countdown of the most downloaded tracks this week." },
+    { id: 2, kind: "Page", title: "New Artist Spotlight", desc: "Featured biographies and interviews with rising artists." }
+  ],
+  media: [
+    { id: 1, type: "video", title: "Midnight Hustle (Official Video)", artist: "Lil Crazy", url: "", artwork: "", sourceKind: "none", desc: "Official music video celebrating determination and community life.", downloads: 41, transferMs: NORMAL_DURATION_MS, comments: [{ id: 101, user: "Maya Beats", text: "Clean visuals!", date: "Sample", likes: 2, likedByMe: false }] },
+    { id: 2, type: "audio", title: "Sunrise Rhythm", artist: "Maya Beats", url: "", artwork: "", sourceKind: "none", desc: "Upbeat Afro-pop audio single ready for streaming and download.", downloads: 63, transferMs: NORMAL_DURATION_MS, comments: [] },
+    { id: 3, type: "podcast", title: "Ep 1: Living Life & Artist Geography", artist: "Lil Crazy", url: "", artwork: "", sourceKind: "none", desc: "A conversation on growing up, local culture, and writing music from real experiences.", downloads: 19, transferMs: NORMAL_DURATION_MS, comments: [] }
+  ],
+  reports: []
+};
+
+const SVG_ICONS = {
+  facebook: `<svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>`,
+  whatsapp: `<svg viewBox="0 0 24 24"><path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.46 0 .1 5.36.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.22-1.63a11.93 11.93 0 0 0 5.84 1.49h.01c6.6 0 11.96-5.36 11.96-11.96 0-3.2-1.25-6.21-3.51-8.42zM12.07 21.84h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.69.97.99-3.6-.24-.37a9.84 9.84 0 0 1-1.51-5.23c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.89-9.9 9.89zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/></svg>`,
+  instagram: `<svg viewBox="0 0 24 24"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.8A3.95 3.95 0 0 0 3.8 7.75v8.5a3.95 3.95 0 0 0 3.95 3.95h8.5a3.95 3.95 0 0 0 3.95-3.95v-8.5a3.95 3.95 0 0 0-3.95-3.95h-8.5zm8.95 1.35a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"/></svg>`,
+  x: `<svg viewBox="0 0 24 24"><path d="M18.24 2H21l-6.56 7.5L22.15 22H16.1l-4.74-6.2L5.95 22H3.18l7.02-8.03L1.85 2h6.21l4.28 5.66L18.24 2zm-1.06 18.2h1.53L7.23 3.7H5.59l11.59 16.5z"/></svg>`,
+  download: `<svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>`,
+  transfer: `<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 11h3l-4 4-4-4h3V7h2z"/></svg>`,
+  share: `<svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81A3 3 0 1 0 6 15a2.98 2.98 0 0 0 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65a2.92 2.92 0 1 0 2.92-2.92z"/></svg>`,
+  copy: `<svg viewBox="0 0 24 24"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>`,
+  trash: `<svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>`,
+  comment: `<svg viewBox="0 0 24 24"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>`,
+  send: `<svg viewBox="0 0 24 24"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>`,
+  play: `<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`,
+  pause: `<svg viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`,
+  plus: `<svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>`,
+  check: `<svg viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`,
+  close: `<svg viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>`
+};
+
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(DEFAULT_DATA);
+if (!Array.isArray(state.recentArtists)) state.recentArtists = state.artists.map(a => a.name);
+if (!state.settings.theme) state.settings.theme = "dark";
+if (!state.settings.fontScale) state.settings.fontScale = "1";
+
+let currentUser = null;
+let mode = "listener";
+let tab = "videos";
+let highlightedId = null;
+let activeArtistProfile = null;
+let openShareId = null;
+let notifDrawerOpen = false;
+let sourceMode = "url";
+let pickedFileData = null;
+let pickedArtworkData = null;
+let pickedAvatarData = null;
+let activeResetTarget = null;
+let activeResetCode = null;
+let pendingEmailOtpCode = null;
+let pendingEmailOtpTarget = null;
+let openInfoKey = null;
+let isBusy = false;
+
+const sharedAudio = new Audio();
+sharedAudio.preload = "metadata";
+let activeTrackId = null;
+let activePlaybackRate = 1;
+
+function enforceFiveDigitCode(inputEl) {
+  inputEl.value = inputEl.value.replace(/\D+/g, "").slice(0, 5);
+}
+
+function isValidFiveDigitCode(val) {
+  return /^\d{5}$/.test(String(val || ""));
+}
+
+function isRealEmailAddress(raw) {
+  const email = String(raw || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,24}$/i.test(email)) return false;
+  const [localPart, domain] = email.split("@");
+  if (!localPart || localPart.length < 2 || localPart.startsWith(".") || localPart.endsWith(".") || localPart.includes("..")) {
+    return false;
+  }
+  if (!domain || domain.startsWith("-") || domain.endsWith("-") || domain.includes("..")) return false;
+  if (BLOCKED_FAKE_DOMAINS.has(domain)) return false;
+  const labels = domain.split(".");
+  if (labels.some(lbl => lbl.length < 2)) return false;
+  return true;
+}
+
+function getDeviceEmails() {
+  try {
+    const list = JSON.parse(localStorage.getItem(DEVICE_EMAILS_KEY)) || [];
+    const fromUsers = state.users.map(u => u.email).filter(e => e && isRealEmailAddress(e));
+    return Array.from(new Set([...list, ...fromUsers]));
+  } catch (e) {
+    return [];
+  }
+}
+
+function rememberDeviceEmail(email) {
+  const clean = String(email || "").trim().toLowerCase();
+  if (!isRealEmailAddress(clean)) return;
+  const current = getDeviceEmails().filter(e => e !== clean);
+  current.unshift(clean);
+  localStorage.setItem(DEVICE_EMAILS_KEY, JSON.stringify(current.slice(0, 6)));
+}
+
+function getPublicSiteUrl() {
+  const href = window.location.href.split("#")[0];
+  if (/^https?:\/\//i.test(href) && !/^https?:\/\/(localhost|127\.0\.0\.1)/i.test(href)) {
+    return href;
+  }
+  return "https://your-live-domain.example/";
+}
+
+function syncSeoUrlMeta() {
+  const ogUrl = document.querySelector('meta[property="og:url"]');
+  if (ogUrl) ogUrl.setAttribute("content", getPublicSiteUrl());
+}
+
+function shareSiteDirectly(platform) {
+  const siteUrl = getPublicSiteUrl();
+  const text = `Join ${state.settings.siteName} — ${state.settings.tagline}`;
+  let shareHref = siteUrl;
+  if (platform === "facebook") {
+    shareHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(siteUrl)}`;
+  } else if (platform === "whatsapp") {
+    shareHref = `https://wa.me/?text=${encodeURIComponent(text + " " + siteUrl)}`;
+  } else if (platform === "x") {
+    shareHref = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(siteUrl)}`;
+  }
+  window.open(shareHref, "_blank", "noopener,noreferrer");
+}
+
+function copySiteLink() {
+  const siteUrl = getPublicSiteUrl();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(siteUrl).then(() => showToast("Site link copied!")).catch(() => prompt("Copy site link:", siteUrl));
+  } else {
+    prompt("Copy site link:", siteUrl);
+  }
+}
+
+function applyThemeAndTextSize() {
+  const isLight = state.settings.theme === "light";
+  document.body.classList.toggle("light-mode", isLight);
+  const themeBtn = document.getElementById("btnThemeToggle");
+  if (themeBtn) themeBtn.textContent = isLight ? "☀️ Light Mode" : "🌙 Dark Mode";
+
+  const scale = String(state.settings.fontScale || "1");
+  document.documentElement.style.setProperty("--font-scale", scale);
+  const sel = document.getElementById("textSizeSelect");
+  if (sel) sel.value = scale;
+}
+
+function toggleThemeMode() {
+  state.settings.theme = state.settings.theme === "light" ? "dark" : "light";
+  saveState();
+  applyThemeAndTextSize();
+  showToast(state.settings.theme === "light" ? "Light mode enabled" : "Dark mode enabled");
+}
+
+function setTextSize(val) {
+  state.settings.fontScale = String(val || "1");
+  saveState();
+  applyThemeAndTextSize();
+  showToast("Text size updated");
+}
+
+function toggleNotifDrawer() {
+  notifDrawerOpen = !notifDrawerOpen;
+  document.getElementById("notifDrawer").classList.toggle("hidden", !notifDrawerOpen);
+  renderNotificationCentre();
+}
+
+function clearNotifications() {
+  state.notifications = [];
+  saveState();
+  renderNotificationCentre();
+}
+
+function renderNotificationCentre() {
+  const countEl = document.getElementById("notifBadgeCount");
+  const listEl = document.getElementById("notifDrawerList");
+  if (!countEl || !listEl) return;
+  countEl.textContent = String(state.notifications.length);
+  const permStatus = ("Notification" in window) ? Notification.permission : "unsupported";
+  const permLine = `<div class="notif-entry"><strong>Alert Permission:</strong> ${permStatus}</div>`;
+  const itemsHtml = state.notifications.length
+    ? state.notifications.map(n => `<div class="notif-entry">• ${n}</div>`).join("")
+    : `<div class="notif-entry" style="color:var(--meta)">No notifications yet.</div>`;
+  listEl.innerHTML = permLine + itemsHtml;
+}
+
+function requestMediaPermissions() {
+  if ("Notification" in window && Notification.permission === "default") {
+    Notification.requestPermission().then(() => renderNotificationCentre()).catch(() => {});
+  } else {
+    renderNotificationCentre();
+  }
+}
+
+function sendSystemNotification(title, body) {
+  state.notifications.unshift(`${title}: ${body}`);
+  state.notifications = state.notifications.slice(0, 25);
+  saveState();
+  renderNotificationCentre();
+  if ("Notification" in window && Notification.permission === "granted") {
+    try { new Notification(title, { body }); } catch (e) {}
+  }
+}
+
+function getPlayablePlaylist() {
+  return state.media.filter(m => Boolean(m.url));
+}
+
+function syncMediaSession() {
+  if (!("mediaSession" in navigator)) return;
+  const item = state.media.find(m => m.id === activeTrackId);
+  if (!item) {
+    navigator.mediaSession.playbackState = "none";
+    return;
+  }
+  navigator.mediaSession.metadata = new MediaMetadata({
+    title: item.title,
+    artist: item.artist,
+    album: state.settings.siteName,
+    artwork: item.artwork ? [{ src: item.artwork, sizes: "512x512", type: "image/png" }] : []
+  });
+  navigator.mediaSession.playbackState = sharedAudio.paused ? "paused" : "playing";
+  if (typeof navigator.mediaSession.setPositionState === "function" && isFinite(sharedAudio.duration) && sharedAudio.duration > 0) {
+    try {
+      navigator.mediaSession.setPositionState({
+        duration: sharedAudio.duration,
+        playbackRate: sharedAudio.playbackRate || 1,
+        position: Math.min(sharedAudio.currentTime || 0, sharedAudio.duration)
+      });
+    } catch (e) {}
+  }
+}
+
+function setupMediaSessionHandlers() {
+  if (!("mediaSession" in navigator)) return;
+  navigator.mediaSession.setActionHandler("play", () => {
+    if (activeTrackId) playTrackById(activeTrackId);
+  });
+  navigator.mediaSession.setActionHandler("pause", () => {
+    sharedAudio.pause();
+    updatePlayerUI();
+  });
+  navigator.mediaSession.setActionHandler("stop", () => {
+    sharedAudio.pause();
+    sharedAudio.currentTime = 0;
+    updatePlayerUI();
+  });
+  navigator.mediaSession.setActionHandler("previoustrack", () => {
+    const list = getPlayablePlaylist();
+    if (!list.length) return;
+    const idx = list.findIndex(m => m.id === activeTrackId);
+    const prev = list[(idx - 1 + list.length) % list.length];
+    if (prev) playTrackById(prev.id);
+  });
+  navigator.mediaSession.setActionHandler("nexttrack", () => {
+    const list = getPlayablePlaylist();
+    if (!list.length) return;
+    const idx = list.findIndex(m => m.id === activeTrackId);
+    const next = list[(idx + 1) % list.length];
+    if (next) playTrackById(next.id);
+  });
+}
+
+function updatePlayerUI() {
+  state.media.forEach(item => {
+    const btn = document.getElementById(`play-btn-${item.id}`);
+    const bar = document.getElementById(`seek-${item.id}`);
+    const timeEl = document.getElementById(`time-${item.id}`);
+    const badgeEl = document.getElementById(`pstate-${item.id}`);
+    const speedSel = document.getElementById(`speed-${item.id}`);
+    const isCurrent = item.id === activeTrackId;
+    const isPlaying = isCurrent && !sharedAudio.paused;
+
+    if (btn) btn.innerHTML = isPlaying ? SVG_ICONS.pause : SVG_ICONS.play;
+    if (speedSel && Number(speedSel.value) !== activePlaybackRate) speedSel.value = String(activePlaybackRate);
+
+    if (isCurrent) {
+      const dur = isFinite(sharedAudio.duration) ? sharedAudio.duration : 0;
+      const cur = isFinite(sharedAudio.currentTime) ? sharedAudio.currentTime : 0;
+      if (bar && dur > 0) bar.value = (cur / dur) * 100;
+      if (timeEl) timeEl.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+      if (badgeEl) badgeEl.textContent = `${isPlaying ? "Playing" : "Paused"} • ${activePlaybackRate}x`;
+    } else {
+      if (bar) bar.value = 0;
+      if (timeEl) timeEl.textContent = "0:00 / 0:00";
+      if (badgeEl) badgeEl.textContent = `Ready • ${activePlaybackRate}x`;
+    }
+  });
+  syncMediaSession();
+}
+
+function playTrackById(id) {
+  requestMediaPermissions();
+  const item = state.media.find(m => m.id === id);
+  if (!item || !item.url) return;
+  if (activeTrackId !== id) {
+    activeTrackId = id;
+    sharedAudio.src = item.url;
+    sharedAudio.currentTime = 0;
+  }
+  sharedAudio.playbackRate = activePlaybackRate;
+  sharedAudio.play().then(() => {
+    updatePlayerUI();
+  }).catch(() => {
+    updatePlayerUI();
+  });
+}
+
+function togglePlay(id) {
+  if (activeTrackId === id && !sharedAudio.paused) {
+    sharedAudio.pause();
+    updatePlayerUI();
+  } else {
+    playTrackById(id);
+  }
+}
+
+function seekAudio(id, val) {
+  if (activeTrackId !== id) playTrackById(id);
+  if (isFinite(sharedAudio.duration) && sharedAudio.duration > 0) {
+    sharedAudio.currentTime = (Number(val) / 100) * sharedAudio.duration;
+    updatePlayerUI();
+  }
+}
+
+function changePlaybackSpeed(val) {
+  activePlaybackRate = Number(val) || 1;
+  sharedAudio.playbackRate = activePlaybackRate;
+  updatePlayerUI();
+}
+
+sharedAudio.addEventListener("play", updatePlayerUI);
+sharedAudio.addEventListener("pause", updatePlayerUI);
+sharedAudio.addEventListener("loadedmetadata", updatePlayerUI);
+sharedAudio.addEventListener("timeupdate", updatePlayerUI);
+sharedAudio.addEventListener("ended", () => {
+  const list = getPlayablePlaylist();
+  if (!list.length) return updatePlayerUI();
+  const idx = list.findIndex(m => m.id === activeTrackId);
+  const next = list[(idx + 1) % list.length];
+  if (next) playTrackById(next.id);
+  else updatePlayerUI();
+});
+
+function runTransferOverlay(title, sub, durationMs, onComplete, trackInNotif = true) {
+  if (isBusy) return;
+  isBusy = true;
+  requestMediaPermissions();
+  if (trackInNotif) sendSystemNotification(title, sub);
+  const overlay = document.getElementById("transferOverlay");
+  const iconEl = document.getElementById("transferIcon");
+  const titleEl = document.getElementById("transferTitle");
+  const subEl = document.getElementById("transferSub");
+  const bar = document.getElementById("transferBar");
+  const pctEl = document.getElementById("transferPct");
+
+  iconEl.innerHTML = SVG_ICONS.transfer;
+  titleEl.textContent = title;
+  subEl.textContent = sub;
+  bar.style.width = "0%";
+  pctEl.textContent = "0%";
+  overlay.classList.remove("hidden");
+
+  const start = Date.now();
+  const interval = setInterval(() => {
+    const elapsed = Date.now() - start;
+    const pct = Math.min(100, Math.round((elapsed / durationMs) * 100));
+    bar.style.width = pct + "%";
+    pctEl.textContent = pct + "%";
+    if (pct >= 100) {
+      clearInterval(interval);
+      setTimeout(() => {
+        overlay.classList.add("hidden");
+        isBusy = false;
+        if (trackInNotif) sendSystemNotification(`${title} — Complete`, sub);
+        if (onComplete) onComplete();
+      }, 220);
+    }
+  }, 100);
+}
+
+function buildCustomFilename(item) {
+  const safe = str => String(str || "").trim().replace(/[<>:"/\\|?*]+/g, "").replace(/\s+/g, " ");
+  const ext = item.type === "video" ? "mp4" : "mp3";
+  const artistPart = safe(item.artist);
+  const titlePart = safe(item.title);
+  if (artistPart && titlePart) return `${artistPart} - ${titlePart}.${ext}`;
+  return `${titlePart || artistPart || "TeamCrazyMedia_Track"}.${ext}`;
+}
+
+function toggleInfoPanel(key) {
+  const panel = document.getElementById("infoPanel");
+  if (openInfoKey === key) { openInfoKey = null; panel.classList.add("hidden"); return; }
+  openInfoKey = key;
+  const content = {
+    about: "<strong>About &amp; Aims:</strong> Built for TeamCrazy Media and World Musicians Camp to showcase music releases, artist profiles, podcasts, and custom pages/programs.",
+    privacy: "<strong>Privacy &amp; Search Note:</strong> Local testing data stays in your browser's storage. Browsers block plain HTML from reading signed-in Google/device accounts directly until connected to Google OAuth / Firebase / Supabase on a live <code>https://</code> site.",
+    terms: "<strong>Terms:</strong> Use real email addresses and only upload files, artwork, or links you have permission to share."
+  };
+  panel.innerHTML = content[key] || "";
+  panel.classList.remove("hidden");
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+  catch (e) { showToast("Storage limit reached; large files stay active for this session."); }
+}
+function saveSession(user) { localStorage.setItem(SESSION_KEY, JSON.stringify({ email: user.email, phone: user.phone || "" })); }
+function clearSession() { localStorage.removeItem(SESSION_KEY); }
+
+function showToast(text) {
+  const el = document.getElementById("toast");
+  el.textContent = text; el.style.display = "block";
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+}
+function showAuthMsg(msg, type = "info") {
+  const el = document.getElementById("authMsg");
+  el.textContent = msg; el.className = "auth-msg " + type;
+}
+function showAuthPane(name) {
+  ["paneEntry","paneGooglePick","paneEmailVerify","paneSignupChoice","paneSignupListener","paneAdminReq","paneLogin","paneForgot"]
+    .forEach(id => document.getElementById(id).classList.add("hidden"));
+  const map = {
+    entry:"paneEntry",
+    googlePick:"paneGooglePick",
+    emailVerify:"paneEmailVerify",
+    signupChoice:"paneSignupChoice",
+    signupListener:"paneSignupListener",
+    adminReq:"paneAdminReq",
+    login:"paneLogin",
+    forgot:"paneForgot"
+  };
+  document.getElementById(map[name] || "paneEntry").classList.remove("hidden");
+  document.getElementById("authMsg").className = "auth-msg";
+  if (name === "googlePick") renderGoogleDeviceChoices();
+}
+function runWelcomeAnimation() {
+  const hero = document.getElementById("welcomeHero"), box = document.getElementById("authBox");
+  setTimeout(() => { hero.className = "welcome-hero stage-big"; }, 700);
+  setTimeout(() => { hero.className = "welcome-hero stage-small"; }, 1400);
+  setTimeout(() => { box.classList.remove("hidden-fade"); }, 1850);
+}
+function normalizeId(val) { return String(val || "").trim().toLowerCase(); }
+function findUserByIdentifier(raw) {
+  const id = normalizeId(raw);
+  return state.users.find(u => (u.email && u.email.toLowerCase() === id) || (u.phone && u.phone.toLowerCase() === id));
+}
+
+function renderGoogleDeviceChoices() {
+  const container = document.getElementById("savedDeviceEmails");
+  const emails = getDeviceEmails();
+  if (!emails.length) {
+    container.innerHTML = `<span class="meta">No previous device emails saved yet. Type your Google/device email below.</span>`;
+    return;
+  }
+  container.innerHTML = emails.map(em =>
+    `<button type="button" class="chip" onclick="selectDeviceEmail('${em.replace(/'/g, "\\'")}')">${em}</button>`
+  ).join("");
+}
+
+function selectDeviceEmail(email) {
+  document.getElementById("googleEmailInput").value = email;
+}
+
+function confirmGoogleDeviceEmail() {
+  const raw = document.getElementById("googleEmailInput").value.trim();
+  if (!isRealEmailAddress(raw)) {
+    return showAuthMsg("Please enter a valid, non-fake email address (e.g., yourname@gmail.com).", "err");
+  }
+  const cleanEmail = raw.toLowerCase();
+  rememberDeviceEmail(cleanEmail);
+  let user = findUserByIdentifier(cleanEmail);
+  if (!user) {
+    const inferredName = cleanEmail.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    user = {
+      name: inferredName || "Listener",
+      email: cleanEmail,
+      phone: "",
+      password: String(Math.floor(10000 + Math.random() * 90000)),
+      role: "listener",
+      isStarter: false,
+      provider: "Google",
+      verified: true
+    };
+    state.users.push(user);
+    saveState();
+  }
+  enterApp(user, true);
+}
+
+async function sendRealEmailOtp() {
+  const rawEmail = document.getElementById("evEmail").value.trim();
+  if (!isRealEmailAddress(rawEmail)) {
+    return showAuthMsg("Enter a real email address with a valid domain (fake or disposable email domains are not allowed).", "err");
+  }
+  const cleanEmail = rawEmail.toLowerCase();
+  const code = String(Math.floor(10000 + Math.random() * 90000));
+  pendingEmailOtpTarget = cleanEmail;
+  pendingEmailOtpCode = code;
+  rememberDeviceEmail(cleanEmail);
+  document.getElementById("evCodeBox").classList.remove("hidden");
+
+  if (REAL_AUTH_CONFIG.sendEmailOtpEndpoint) {
+    try {
+      const resp = await fetch(REAL_AUTH_CONFIG.sendEmailOtpEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: cleanEmail,
+          code,
+          name: document.getElementById("evName").value.trim() || "Listener"
+        })
+      });
+      if (!resp.ok) throw new Error("Email dispatch failed");
+      return showAuthMsg(`Verification code sent to ${cleanEmail}. Check your inbox and enter the 5-digit code.`, "ok");
+    } catch (e) {
+      return showAuthMsg("Could not send email via backend endpoint. Check your server configuration.", "err");
+    }
+  }
+
+  showAuthMsg(`Local static mode (no mail server connected): Verification code for ${cleanEmail} is ${code}. Enter it below to verify.`, "info");
+}
+
+function verifyRealEmailOtp() {
+  const enteredCode = document.getElementById("evCodeInput").value.trim();
+  const pin = document.getElementById("evPin").value.trim();
+  const nameInput = document.getElementById("evName").value.trim();
+  if (!pendingEmailOtpTarget || !pendingEmailOtpCode) {
+    return showAuthMsg("Click 'Send 5-Digit Verification Code' first.", "err");
+  }
+  if (enteredCode !== pendingEmailOtpCode) {
+    return showAuthMsg("Verification code does not match. Please try again.", "err");
+  }
+  let user = findUserByIdentifier(pendingEmailOtpTarget);
+  if (!user) {
+    if (!isValidFiveDigitCode(pin)) {
+      return showAuthMsg("Set a 5-digit account code (numbers only) to finish creating your account.", "err");
+    }
+    const fallbackName = pendingEmailOtpTarget.split("@")[0].replace(/[._-]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+    user = {
+      name: nameInput || fallbackName || "Listener",
+      email: pendingEmailOtpTarget,
+      phone: "",
+      password: pin,
+      role: "listener",
+      isStarter: false,
+      provider: "Email",
+      verified: true
+    };
+    state.users.push(user);
+    saveState();
+  } else {
+    user.verified = true;
+    if (isValidFiveDigitCode(pin)) user.password = pin;
+    saveState();
+  }
+  pendingEmailOtpCode = null;
+  pendingEmailOtpTarget = null;
+  document.getElementById("evCodeBox").classList.add("hidden");
+  document.getElementById("evCodeInput").value = "";
+  enterApp(user, true);
+}
+
+function continueWithProvider(provider) {
+  if (provider === "Google") {
+    if (REAL_AUTH_CONFIG.googleClientId && window.google?.accounts?.id) {
+      window.google.accounts.id.initialize({
+        client_id: REAL_AUTH_CONFIG.googleClientId,
+        callback: (response) => {
+          try {
+            const payload = JSON.parse(atob(response.credential.split(".")[1]));
+            if (payload?.email && isRealEmailAddress(payload.email)) {
+              rememberDeviceEmail(payload.email);
+              let user = findUserByIdentifier(payload.email);
+              if (!user) {
+                user = {
+                  name: payload.name || "Google Member",
+                  email: payload.email.toLowerCase(),
+                  phone: "",
+                  password: String(Math.floor(10000 + Math.random() * 90000)),
+                  role: "listener",
+                  isStarter: false,
+                  provider: "Google",
+                  verified: true
+                };
+                state.users.push(user);
+                saveState();
+              }
+              enterApp(user, true);
+            }
+          } catch (err) {
+            showAuthPane("googlePick");
+            showAuthMsg("Could not read Google token. Choose or enter your device email.", "err");
+          }
+        }
+      });
+      window.google.accounts.id.prompt();
+      return;
+    }
+    showAuthPane("googlePick");
+    return;
+  }
+
+  if (provider === "Email") {
+    showAuthPane("emailVerify");
+    return;
+  }
+
+  const phoneInput = prompt("Enter your real phone number (with country code, e.g. +265...):");
+  if (!phoneInput) return;
+  const cleanedPhone = phoneInput.trim().replace(/[^\d+]/g, "");
+  if (cleanedPhone.length < 7) {
+    return showAuthMsg("Please enter a valid phone number.", "err");
+  }
+  let user = findUserByIdentifier(cleanedPhone);
+  if (!user) {
+    user = {
+      name: `Member ${cleanedPhone.slice(-4)}`,
+      email: "",
+      phone: cleanedPhone,
+      password: String(Math.floor(10000 + Math.random() * 90000)),
+      role: "listener",
+      isStarter: false,
+      provider: "Phone",
+      verified: true
+    };
+    state.users.push(user);
+    saveState();
+  }
+  enterApp(user, true);
+}
+
+function enterApp(user, withThirtySecLoad = false) {
+  currentUser = user;
+  saveSession(user);
+  requestMediaPermissions();
+  setupMediaSessionHandlers();
+  applyThemeAndTextSize();
+  document.getElementById("authScreen").classList.add("hidden");
+  document.getElementById("appShell").classList.remove("hidden");
+  const isAdmin = user.role === "admin";
+  document.getElementById("btnAdmin").classList.toggle("hidden", !isAdmin);
+  document.getElementById("currentUserBadge").textContent = `${user.name || user.email || user.phone} (${isAdmin ? "Admin" : "Listener"})`;
+
+  const finishOpen = () => checkHashLink();
+  if (withThirtySecLoad) {
+    runTransferOverlay("Loading Your Page", "Preparing posts and features (30s)...", LOGIN_LOAD_MS, finishOpen, false);
+  } else {
+    finishOpen();
+  }
+}
+
+function logout() {
+  currentUser = null; clearSession();
+  document.getElementById("appShell").classList.add("hidden");
+  document.getElementById("authScreen").classList.remove("hidden");
+  showAuthPane("entry"); showAuthMsg("You have logged out.", "ok");
+}
+
+function handleLogin() {
+  const id = document.getElementById("loginId").value.trim();
+  const pass = document.getElementById("loginPass").value.trim();
+  if (!id || !pass) return showAuthMsg("Enter your email or phone number and 5-digit code.", "err");
+  if (!isValidFiveDigitCode(pass)) return showAuthMsg("Code must be exactly 5 numbers (digits only).", "err");
+  if (id.includes("@") && !isRealEmailAddress(id)) {
+    return showAuthMsg("Enter a real email address (fake or disposable email domains are not allowed).", "err");
+  }
+  const user = findUserByIdentifier(id);
+  if (!user || user.password !== pass) {
+    const pending = state.adminRequests.find(r => (r.email && r.email.toLowerCase() === id.toLowerCase()) || (r.phone && r.phone.toLowerCase() === id.toLowerCase()));
+    if (pending) return showAuthMsg("Your admin request is still pending approval.", "err");
+    return showAuthMsg("Invalid login details or 5-digit code.", "err");
+  }
+  if (user.email) rememberDeviceEmail(user.email);
+  enterApp(user, true);
+}
+
+function handleListenerSignUp() {
+  const name = document.getElementById("suName").value.trim();
+  const id = document.getElementById("suIdentifier").value.trim();
+  const pass = document.getElementById("suPass").value.trim();
+  if (!name || !id || !pass) return showAuthMsg("Please fill in your name, real email/phone, and 5-digit code.", "err");
+  if (!isValidFiveDigitCode(pass)) return showAuthMsg("Code must be exactly 5 numbers (no letters or symbols).", "err");
+  const isEmail = id.includes("@");
+  if (isEmail && !isRealEmailAddress(id)) {
+    return showAuthMsg("Please enter a real email address (fake or disposable domains are rejected).", "err");
+  }
+  if (findUserByIdentifier(id)) return showAuthMsg("That email or phone number is already registered.", "err");
+  const newUser = {
+    name,
+    email: isEmail ? id.toLowerCase() : "",
+    phone: isEmail ? "" : id,
+    password: pass,
+    role: "listener",
+    isStarter: false,
+    verified: !isEmail
+  };
+  if (isEmail) {
+    rememberDeviceEmail(newUser.email);
+    document.getElementById("evName").value = name;
+    document.getElementById("evEmail").value = newUser.email;
+    document.getElementById("evPin").value = pass;
+    showAuthPane("emailVerify");
+    sendRealEmailOtp();
+    return;
+  }
+  state.users.push(newUser);
+  saveState();
+  enterApp(newUser, true);
+}
+
+function handleAdminRequest() {
+  const name = document.getElementById("reqName").value.trim();
+  const id = document.getElementById("reqIdentifier").value.trim();
+  const pass = document.getElementById("reqPass").value.trim();
+  const reason = document.getElementById("reqReason").value.trim();
+  if (!name || !id || !pass) return showAuthMsg("Please enter name, real email/phone, and 5-digit code.", "err");
+  if (!isValidFiveDigitCode(pass)) return showAuthMsg("Code must be exactly 5 numbers (no letters or symbols).", "err");
+  const isEmail = id.includes("@");
+  if (isEmail && !isRealEmailAddress(id)) {
+    return showAuthMsg("Please enter a real email address (fake or disposable domains are rejected).", "err");
+  }
+  state.adminRequests.unshift({ id: Date.now(), name, email: isEmail ? id.toLowerCase() : "", phone: isEmail ? "" : id, password: pass, reason: reason || "No reason provided", date: new Date().toLocaleString() });
+  saveState();
+  ["reqName","reqIdentifier","reqPass","reqReason"].forEach(k => document.getElementById(k).value = "");
+  showAuthMsg("Request sent! Log in as an existing admin to approve it in Settings.", "ok");
+}
+
+function sendResetCode() {
+  const id = document.getElementById("fpId").value.trim();
+  if (!id) return showAuthMsg("Enter your registered email or phone number.", "err");
+  const user = findUserByIdentifier(id);
+  if (!user) return showAuthMsg("No account found with that email or phone number.", "err");
+  activeResetTarget = user;
+  activeResetCode = String(Math.floor(10000 + Math.random() * 90000));
+  document.getElementById("fpCodeStep").classList.remove("hidden");
+  showAuthMsg(`5-digit code: ${activeResetCode}`, "ok");
+}
+
+function confirmResetPassword() {
+  const code = document.getElementById("fpCodeInput").value.trim();
+  const newPass = document.getElementById("fpNewPass").value.trim();
+  if (!activeResetTarget || !activeResetCode) return showAuthMsg("Request a 5-digit code first.", "err");
+  if (code !== activeResetCode) return showAuthMsg("Incorrect 5-digit code. Try again.", "err");
+  if (!isValidFiveDigitCode(newPass)) return showAuthMsg("New code must be exactly 5 numbers.", "err");
+  activeResetTarget.password = newPass;
+  saveState();
+  activeResetTarget = null;
+  activeResetCode = null;
+  document.getElementById("fpCodeStep").classList.add("hidden");
+  document.getElementById("fpCodeInput").value = "";
+  document.getElementById("fpNewPass").value = "";
+  showAuthPane("login");
+  showAuthMsg("5-digit code updated! You can now log in.", "ok");
+}
+
+function setSourceMode(which) {
+  sourceMode = which;
+  document.getElementById("btnSourceUrl").classList.toggle("active", which === "url");
+  document.getElementById("btnSourceFileReal").classList.toggle("active", which === "file");
+  document.getElementById("urlInputBox").classList.toggle("hidden", which !== "url");
+  document.getElementById("fileInputBox").classList.toggle("hidden", which !== "file");
+}
+function handleFilePick() {
+  const file = document.getElementById("postFile").files?.[0], info = document.getElementById("filePickedInfo");
+  if (!file) { pickedFileData = null; info.textContent = "Select an audio or video file from your device."; return; }
+  const objectUrl = URL.createObjectURL(file);
+  pickedFileData = { name: file.name, size: file.size, src: objectUrl };
+  info.textContent = `Selected: ${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+  if (file.size <= 700 * 1024) {
+    const reader = new FileReader();
+    reader.onload = () => { if (pickedFileData && pickedFileData.name === file.name) pickedFileData.src = reader.result; };
+    reader.readAsDataURL(file);
+  }
+}
+function handleImageFile(kind) {
+  const file = document.getElementById(kind === "artwork" ? "postArtworkFile" : "postArtistAvatarFile").files?.[0];
+  if (!file) return;
+  const objUrl = URL.createObjectURL(file);
+  if (kind === "artwork") { pickedArtworkData = objUrl; document.getElementById("artworkPreviewImg").src = objUrl; document.getElementById("artworkPreviewWrap").classList.remove("hidden"); }
+  else { pickedAvatarData = objUrl; document.getElementById("avatarPreviewImg").src = objUrl; document.getElementById("avatarPreviewWrap").classList.remove("hidden"); }
+  if (file.size <= 500 * 1024) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (kind === "artwork") { pickedArtworkData = reader.result; document.getElementById("artworkPreviewImg").src = reader.result; }
+      else { pickedAvatarData = reader.result; document.getElementById("avatarPreviewImg").src = reader.result; }
+    };
+    reader.readAsDataURL(file);
+  }
+}
+function updateArtworkPreview() {
+  const url = document.getElementById("postArtworkUrl").value.trim(), wrap = document.getElementById("artworkPreviewWrap");
+  if (url) { document.getElementById("artworkPreviewImg").src = url; wrap.classList.remove("hidden"); } else if (!pickedArtworkData) wrap.classList.add("hidden");
+}
+function updateAvatarPreview() {
+  const url = document.getElementById("postArtistAvatarUrl").value.trim(), wrap = document.getElementById("avatarPreviewWrap");
+  if (url) { document.getElementById("avatarPreviewImg").src = url; wrap.classList.remove("hidden"); } else if (!pickedAvatarData) wrap.classList.add("hidden");
+}
+function formatTime(sec) {
+  if (!isFinite(sec) || sec < 0) return "0:00";
+  const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+  return `${m}:${s < 10 ? "0" : ""}${s}`;
+}
+function parseYouTubeId(url) {
+  const match = (url || "").match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return match ? match[1] : null;
+}
+function splitLeadAndFeatured(artistString) {
+  const parts = String(artistString || "").split(/\b(?:ft\.?|feat\.?|featuring)\b/i);
+  const lead = (parts[0] || "").trim();
+  const featured = parts.slice(1).join(" ").split(/,|&|\band\b/i).map(s => s.trim()).filter(Boolean);
+  return { lead, featured };
+}
+function getArtistProfile(name) { return state.artists.find(a => a.name.toLowerCase() === String(name || "").toLowerCase()); }
+function formatArtistCredit(artistString) {
+  const { lead, featured } = splitLeadAndFeatured(artistString);
+  const safeLead = (lead || artistString || "Unknown Artist").replace(/'/g, "\\'");
+  let html = `<span class="am-artist-name" onclick="openArtistProfile('${safeLead}')">${lead || artistString}</span>`;
+  if (featured.length) {
+    const tags = featured.map(name => {
+      const clean = name.replace(/^@+/, "");
+      return `<span class="am-feat" onclick="openArtistProfile('${clean.replace(/'/g, "\\'")}')">@${clean}</span>`;
+    }).join(", ");
+    html += ` <span class="meta" style="display:inline;font-size:12px">ft.</span> ${tags}`;
+  }
+  return html;
+}
+function openArtistProfile(name) { activeArtistProfile = name; renderArtistProfilePanel(); document.getElementById("artistProfilePanel").scrollIntoView({ behavior: "smooth", block: "start" }); }
+function closeArtistProfile() { activeArtistProfile = null; renderArtistProfilePanel(); }
+
+function renderArtistProfilePanel() {
+  const box = document.getElementById("artistProfilePanel");
+  if (!activeArtistProfile) { box.innerHTML = ""; return; }
+  const target = activeArtistProfile.toLowerCase();
+  const profile = getArtistProfile(activeArtistProfile) || { name: activeArtistProfile, location: "Location not set", avatar: "", bio: "Artist profile on TeamCrazy Media.", followers: 0 };
+  const uploads = state.media.filter(m => {
+    const { lead, featured } = splitLeadAndFeatured(m.artist);
+    return lead.toLowerCase() === target || featured.some(f => f.toLowerCase() === target) || m.artist.toLowerCase().includes(target);
+  });
+  const isFollowing = state.followed.includes(profile.name);
+  const avatarHtml = profile.avatar ? `<img class="fb-avatar" src="${profile.avatar}" alt="${profile.name}">` : `<div class="fb-avatar">🎤</div>`;
+  const ytRows = uploads.length
+    ? uploads.map(u => {
+        const thumb = u.artwork
+          ? `<img class="yt-thumb" src="${u.artwork}" alt="${u.title}">`
+          : `<div class="yt-thumb">${u.type === "video" ? "🎬" : u.type === "podcast" ? "🎙️" : "🎵"}</div>`;
+        return `<div class="yt-item" onclick="jumpToTrack(${u.id})">${thumb}<div class="yt-info"><div class="yt-title">${u.title}</div><div class="meta">${u.artist} • ${u.type.toUpperCase()} • ${u.downloads} <span class="inline-ico">${SVG_ICONS.download}</span></div></div></div>`;
+      }).join("")
+    : `<p class="meta" style="padding:8px 0">No uploads listed yet.</p>`;
+
+  box.innerHTML = `
+    <div class="fb-profile">
+      <div class="fb-cover"></div>
+      <div class="fb-header">
+        <div class="fb-avatar-row">
+          ${avatarHtml}
+          <div class="row">
+            <button class="btn-follow ${isFollowing?'following':''}" data-artist="${profile.name}" onclick="toggleFollow('${profile.name.replace(/'/g,"\\'")}')" title="${isFollowing?'Following':'Follow'}">${isFollowing ? SVG_ICONS.check : SVG_ICONS.plus}</button>
+            <button class="icon-btn sm" onclick="closeArtistProfile()" title="Close">${SVG_ICONS.close}</button>
+          </div>
+        </div>
+        <div>
+          <h3>${profile.name}</h3>
+          <div class="meta">📍 ${profile.location || "Location not set"} • ${profile.followers || 0} followers</div>
+          <p style="margin-top:6px">${profile.bio || ""}</p>
+        </div>
+      </div>
+      <div class="yt-list">
+        <div class="meta" style="color:var(--text);font-weight:bold;margin:8px 0 4px">Uploads (${uploads.length})</div>
+        ${ytRows}
+      </div>
+    </div>
+  `;
+}
+
+function jumpToTrack(id) {
+  const item = state.media.find(m => m.id === id);
+  if (!item) return;
+  highlightedId = id; mode = "listener";
+  document.getElementById("btnListener").classList.add("active"); document.getElementById("btnAdmin").classList.remove("active");
+  showPage(item.type === "video" ? "videos" : item.type === "audio" ? "audios" : "podcasts");
+  setTimeout(() => { const card = document.getElementById("card-" + id); if (card) card.scrollIntoView({ behavior: "smooth", block: "center" }); }, 80);
+}
+function approveAdmin(id) {
+  const req = state.adminRequests.find(r => r.id === id);
+  if (!req) return;
+  state.users.push({ name: req.name, email: req.email, phone: req.phone || "", password: req.password, role: "admin", isStarter: false, verified: true });
+  state.adminRequests = state.adminRequests.filter(r => r.id !== id);
+  saveState(); renderAll(); showToast("Admin approved!");
+}
+function rejectAdmin(id) { state.adminRequests = state.adminRequests.filter(r => r.id !== id); saveState(); renderAll(); }
+function removeAdmin(emailOrPhone) {
+  if (state.users.filter(u => u.role === "admin").length <= 1) return alert("Approve another admin before removing the last admin.");
+  state.users = state.users.filter(u => (u.email || u.phone) !== emailOrPhone);
+  saveState(); renderAll(); showToast("Admin removed.");
+}
+function addProgram() {
+  const kind = document.getElementById("progKind").value, title = document.getElementById("progTitle").value.trim(), desc = document.getElementById("progDesc").value.trim();
+  if (!title) return alert("Enter a title.");
+  state.programs.unshift({ id: Date.now(), kind, title, desc: desc || "No description provided." });
+  document.getElementById("progTitle").value = ""; document.getElementById("progDesc").value = "";
+  saveState(); renderAll();
+}
+function deleteProgram(id) { state.programs = state.programs.filter(p => p.id !== id); saveState(); renderAll(); }
+function getShareUrl(id) { return getPublicSiteUrl().replace(/\/$/, "") + "/#track-" + id; }
+function copyTrackLink(id) {
+  const url = getShareUrl(id);
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => showToast("Link copied!")).catch(() => prompt("Copy this link:", url));
+  else prompt("Copy this link:", url);
+}
+
+function getPlatformShareHref(platform, id) {
+  const item = state.media.find(m => m.id === id);
+  if (!item) return "#";
+  const shareUrl = getShareUrl(id);
+  const text = `Listen to "${item.title}" by ${item.artist} on ${state.settings.siteName}`;
+  if (platform === "facebook") return `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`;
+  if (platform === "whatsapp") return `https://wa.me/?text=${encodeURIComponent(text + " " + shareUrl)}`;
+  if (platform === "x") return `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(shareUrl)}`;
+  return "https://www.instagram.com/";
+}
+
+function shareDirectly(platform, id) {
+  const href = getPlatformShareHref(platform, id);
+  if (platform === "instagram") copyTrackLink(id);
+  window.open(href, "_blank", "noopener,noreferrer");
+}
+
+function toggleShareMenu(id) {
+  openShareId = openShareId === id ? null : id;
+  document.querySelectorAll(".share-panel").forEach(el => el.remove());
+  if (openShareId !== null) {
+    const card = document.getElementById("card-" + id);
+    const row = card?.querySelector(".row");
+    if (row) {
+      const panel = document.createElement("div");
+      panel.className = "share-panel";
+      panel.innerHTML = `<div class="share-grid"><button type="button" class="brand-btn brand-fb" onclick="shareDirectly('facebook',${id})" title="Facebook" aria-label="Facebook">${SVG_ICONS.facebook}</button><button type="button" class="brand-btn brand-wa" onclick="shareDirectly('whatsapp',${id})" title="WhatsApp" aria-label="WhatsApp">${SVG_ICONS.whatsapp}</button><button type="button" class="brand-btn brand-ig" onclick="shareDirectly('instagram',${id})" title="Instagram" aria-label="Instagram">${SVG_ICONS.instagram}</button><button type="button" class="brand-btn brand-x" onclick="shareDirectly('x',${id})" title="X" aria-label="X">${SVG_ICONS.x}</button><button type="button" class="icon-btn" style="margin:0" onclick="copyTrackLink(${id})" title="Copy Link" aria-label="Copy Link">${SVG_ICONS.copy}</button></div>`;
+      row.insertAdjacentElement("afterend", panel);
+    }
+  }
+}
+
+function checkHashLink() {
+  const hash = window.location.hash;
+  if (hash && hash.startsWith("#track-")) {
+    const id = Number(hash.replace("#track-", "")), item = state.media.find(m => m.id === id);
+    if (item) { highlightedId = id; mode = "listener"; showPage(item.type === "video" ? "videos" : item.type === "audio" ? "audios" : "podcasts"); return; }
+  }
+  switchMode(currentUser && currentUser.role === "admin" ? "admin" : "listener");
+}
+
+function addComment(id, btnEl) {
+  const formEl = btnEl?.closest(".comment-form");
+  const input = formEl ? formEl.querySelector("input") : document.getElementById(`comment-input-${id}`);
+  const text = input?.value.trim();
+  if (!text) return showToast("Type a comment first.");
+  const item = state.media.find(m => m.id === id);
+  if (!item) return;
+  if (!Array.isArray(item.comments)) item.comments = [];
+  item.comments.unshift({
+    id: Date.now() + Math.floor(Math.random() * 1000),
+    user: currentUser ? (currentUser.name || currentUser.email || "Listener") : "Listener",
+    text,
+    date: "Just now",
+    likes: 0,
+    likedByMe: false
+  });
+  input.value = "";
+  saveState();
+  renderAll();
+  showToast("Comment posted!");
+}
+
+function toggleCommentLike(mediaId, commentId) {
+  const item = state.media.find(m => m.id === mediaId);
+  if (!item || !Array.isArray(item.comments)) return;
+  const comment = item.comments.find(c => c.id === commentId);
+  if (!comment) return;
+  comment.likedByMe = !comment.likedByMe;
+  comment.likes = Math.max(0, (comment.likes || 0) + (comment.likedByMe ? 1 : -1));
+  saveState();
+  renderAll();
+}
+
+function replyToComment(mediaId, username, btnEl) {
+  const card = btnEl?.closest(".comments-box");
+  const input = card ? card.querySelector(".comment-form input") : document.getElementById(`comment-input-${mediaId}`);
+  if (!input) return;
+  input.value = `@${username} `;
+  input.focus();
+}
+
+function switchMode(newMode) {
+  if (newMode === "admin" && (!currentUser || currentUser.role !== "admin")) return;
+  mode = newMode; tab = "videos";
+  document.getElementById("btnListener").classList.toggle("active", mode === "listener");
+  document.getElementById("btnAdmin").classList.toggle("active", mode === "admin");
+  renderNav(); showPage("videos");
+}
+function renderNav() {
+  const items = mode === "listener"
+    ? [["videos","🎬","Videos"],["audios","🎵","Audios"],["podcasts","🎙️","Podcast"],["programs","📺","Pages"],["promo","📩","Promo"]]
+    : [["videos","🎬","Videos"],["audios","🎵","Audios"],["post","➕","Post"],["inbox","📥","Inbox"],["settings","⚙️","Settings"]];
+  document.getElementById("bottomNav").innerHTML = items.map(([k,i,l]) => `<button class="${tab===k?'active':''}" onclick="showPage('${k}')"><span class="ico">${i}</span><span>${l}</span></button>`).join("");
+}
+function showPage(key) {
+  tab = key;
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  document.getElementById(`${mode}-${key}`).classList.add("active");
+  renderNav(); renderAll();
+}
+
+function toggleFollow(artistName) {
+  const artist = getArtistProfile(artistName), idx = state.followed.indexOf(artistName);
+  let nowFollowing = false;
+  if (idx === -1) {
+    nowFollowing = true;
+    state.followed.push(artistName);
+    if (artist) artist.followers = (artist.followers || 0) + 1;
+    state.notifications.unshift(`You are now following ${artistName}.`);
+  } else {
+    state.followed.splice(idx, 1);
+    if (artist && artist.followers > 0) artist.followers -= 1;
+  }
+  saveState();
+  renderNotificationCentre();
+  document.querySelectorAll(".btn-follow").forEach(btn => {
+    if (btn.dataset.artist === artistName) {
+      btn.classList.toggle("following", nowFollowing);
+      btn.innerHTML = nowFollowing ? SVG_ICONS.check : SVG_ICONS.plus;
+    }
+  });
+  if (activeArtistProfile && activeArtistProfile.toLowerCase() === artistName.toLowerCase()) {
+    renderArtistProfilePanel();
+  }
+}
+
+function downloadItem(id) {
+  const item = state.media.find(m => m.id === id);
+  if (!item) return;
+  const durationMs = item.transferMs || NORMAL_DURATION_MS;
+  const customFileName = buildCustomFilename(item);
+  runTransferOverlay(`Downloading ${item.title}`, customFileName, durationMs, () => {
+    item.downloads += 1;
+    saveState();
+    if (item.url) {
+      const a = document.createElement("a");
+      a.href = item.url;
+      a.download = customFileName;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+    showToast(`Saved as ${customFileName}`);
+    renderAll();
+  });
+}
+
+function deleteItem(id) { state.media = state.media.filter(m => m.id !== id); saveState(); renderAll(); }
+function useRecentArtist(name) {
+  document.getElementById("postArtist").value = name;
+  const prof = getArtistProfile(name);
+  if (prof) {
+    document.getElementById("postArtistLocation").value = prof.location || "";
+    if (prof.avatar) { document.getElementById("avatarPreviewImg").src = prof.avatar; document.getElementById("avatarPreviewWrap").classList.remove("hidden"); }
+  }
+}
+
+function postMedia() {
+  const type = document.getElementById("postType").value, title = document.getElementById("postTitle").value.trim(), artist = document.getElementById("postArtist").value.trim();
+  const location = document.getElementById("postArtistLocation").value.trim(), avatarUrl = document.getElementById("postArtistAvatarUrl").value.trim();
+  const artworkUrl = document.getElementById("postArtworkUrl").value.trim(), desc = document.getElementById("postDesc").value.trim();
+  if (!title || !artist) return alert("Please enter both a title and an artist name.");
+
+  let url = "", sourceKind = "none", fileName = "", fileSize = 0;
+  if (sourceMode === "url") { url = document.getElementById("postUrl").value.trim(); if (url) sourceKind = "url"; }
+  else {
+    if (!pickedFileData) return alert("Please choose a file from your device.");
+    url = pickedFileData.src; fileName = pickedFileData.name; fileSize = pickedFileData.size || 0; sourceKind = "file";
+  }
+
+  const artwork = pickedArtworkData || artworkUrl || "", avatar = pickedAvatarData || avatarUrl || "";
+  const transferMs = (type === "video" || fileSize > 4 * 1024 * 1024) ? LONG_DURATION_MS : NORMAL_DURATION_MS;
+  const customFileName = buildCustomFilename({ artist, title, type });
+
+  runTransferOverlay(`Uploading ${title}`, customFileName, transferMs, () => {
+    const { lead, featured } = splitLeadAndFeatured(artist);
+    [lead, ...featured].filter(Boolean).forEach((pName, i) => {
+      let existing = getArtistProfile(pName);
+      if (!existing) { existing = { name: pName, location: i === 0 ? (location || "Location not set") : "Location not set", avatar: i === 0 ? avatar : "", bio: "Artist profile on TeamCrazy Media.", followers: 0 }; state.artists.push(existing); }
+      else { if (i === 0 && location) existing.location = location; if (i === 0 && avatar) existing.avatar = avatar; }
+      state.recentArtists = [existing.name, ...state.recentArtists.filter(r => r.toLowerCase() !== existing.name.toLowerCase())].slice(0, 8);
+    });
+
+    state.media.unshift({ id: Date.now(), type, title, artist, url, fileName: customFileName, sourceKind, artwork, desc, downloads: 0, transferMs, comments: [] });
+    ["postTitle","postArtist","postArtistLocation","postArtistAvatarUrl","postArtistAvatarFile","postArtworkUrl","postArtworkFile","postUrl","postDesc","postFile"].forEach(k => document.getElementById(k).value = "");
+    document.getElementById("avatarPreviewWrap").classList.add("hidden"); document.getElementById("artworkPreviewWrap").classList.add("hidden");
+    pickedFileData = null; pickedArtworkData = null; pickedAvatarData = null;
+    saveState();
+    showToast(`Published ${customFileName}`);
+    renderAll();
+  });
+}
+
+function submitReport() {
+  const type = document.getElementById("reportType").value, title = document.getElementById("reportTitle").value.trim(), message = document.getElementById("reportMessage").value.trim();
+  if (!title || !message) return alert("Please fill in the title and message.");
+  state.reports.unshift({ kind: "Report", type, title, message, date: new Date().toLocaleString() });
+  document.getElementById("reportTitle").value = ""; document.getElementById("reportMessage").value = "";
+  saveState(); showToast("Report sent!"); renderAll();
+}
+function submitPromo() {
+  const message = document.getElementById("promoMessage").value.trim();
+  if (!message) return alert("Please enter your promotion or booking details.");
+  state.reports.unshift({ kind: "Promotion / Booking", type: "Request", title: "Promo Request", message, date: new Date().toLocaleString() });
+  document.getElementById("promoMessage").value = "";
+  saveState(); showToast("Promotion request sent!"); renderAll();
+}
+function saveSettings() {
+  state.settings.siteName = document.getElementById("setSiteName").value.trim() || state.settings.siteName;
+  state.settings.tagline = document.getElementById("setTagline").value.trim() || state.settings.tagline;
+  state.settings.email = document.getElementById("setEmail").value.trim() || state.settings.email;
+  state.settings.phone = document.getElementById("setPhone").value.trim() || state.settings.phone;
+  saveState(); showToast("Saved!"); renderAll();
+}
+function resetDemoData() { state = structuredClone(DEFAULT_DATA); activeArtistProfile = null; saveState(); applyThemeAndTextSize(); renderAll(); showToast("Reset!"); }
+
+function renderAudiomackPlayer(item) {
+  const isCurrent = item.id === activeTrackId;
+  const isPlaying = isCurrent && !sharedAudio.paused;
+  return `
+    <div class="am-player">
+      <button id="play-btn-${item.id}" class="am-play-btn" type="button" onclick="togglePlay(${item.id})" title="Play/Pause">${isPlaying ? SVG_ICONS.pause : SVG_ICONS.play}</button>
+      <input id="seek-${item.id}" class="am-progress" type="range" min="0" max="100" value="0" oninput="seekAudio(${item.id}, this.value)">
+      <span id="time-${item.id}" class="am-time">0:00 / 0:00</span>
+      <span id="pstate-${item.id}" class="am-state-pill">${isPlaying ? "Playing" : "Ready"} • ${activePlaybackRate}x</span>
+      <select id="speed-${item.id}" class="am-speed" onchange="changePlaybackSpeed(this.value)" title="Playback Speed">
+        <option value="0.75">0.75x</option>
+        <option value="1" selected>1x</option>
+        <option value="1.25">1.25x</option>
+        <option value="1.5">1.5x</option>
+        <option value="2">2x</option>
+      </select>
+    </div>
+  `;
+}
+
+function renderMediaBody(item) {
+  if (!item.url) return `<p class="meta">Preview mode • Add a file or link in Post to play media.</p>`;
+  if (item.sourceKind === "url") {
+    const ytId = parseYouTubeId(item.url);
+    if (ytId) return `<iframe src="https://www.youtube.com/embed/${ytId}" title="${item.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    if (/\.(mp4|webm|ogg)(\?|$)/i.test(item.url)) return `<video controls src="${item.url}"></video>`;
+    if (/\.(mp3|wav|m4a|aac)(\?|$)/i.test(item.url)) return renderAudiomackPlayer(item);
+    return `<div style="margin-top:6px"><a class="btn2" style="margin:0" href="${item.url}" target="_blank" rel="noopener noreferrer">Open Link ↗</a></div>`;
+  }
+  return item.type === "video" ? `<video controls src="${item.url}"></video>` : renderAudiomackPlayer(item);
+}
+
+function renderCommentsSection(item) {
+  const comments = Array.isArray(item.comments) ? item.comments : [];
+  const listHtml = comments.map((c, idx) => {
+    const cid = c.id || idx + 1;
+    const likes = c.likes || 0;
+    const likedCls = c.likedByMe ? "liked" : "";
+    const safeUser = String(c.user || "Listener").replace(/'/g, "\\'");
+    return `
+      <div class="comment-item">
+        <div class="comment-dot">${(c.user || "L").charAt(0)}</div>
+        <div class="comment-thread">
+          <div class="comment-bubble">
+            <strong>${c.user || "Listener"}</strong>
+            <div class="comment-text">${c.text}</div>
+          </div>
+          <div class="comment-actions">
+            <button type="button" class="${likedCls}" onclick="toggleCommentLike(${item.id}, ${cid})">Like${likes ? ` (${likes})` : ""}</button>
+            <button type="button" onclick="replyToComment(${item.id}, '${safeUser}', this)">Reply</button>
+            <span>${c.date || ""}</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <div class="comments-box">
+      <div class="meta" style="color:var(--text);font-weight:bold"><span class="inline-ico">${SVG_ICONS.comment}</span> Comments (${comments.length})</div>
+      <div class="comment-form">
+        <input placeholder="Write a comment...">
+        <button type="button" class="icon-btn" onclick="addComment(${item.id}, this)" title="Post" aria-label="Post">${SVG_ICONS.send}</button>
+      </div>
+      ${listHtml}
+    </div>
+  `;
+}
+
+function renderCard(item, isAdmin) {
+  const { lead } = splitLeadAndFeatured(item.artist), followTarget = lead || item.artist, prof = getArtistProfile(followTarget);
+  const avatarHtml = prof && prof.avatar ? `<img class="am-avatar" src="${prof.avatar}" alt="${followTarget}">` : `<div class="am-avatar">🎤</div>`;
+  const artHtml = item.artwork ? `<img class="am-art" src="${item.artwork}" alt="Artwork">` : `<div class="am-art" style="display:flex;align-items:center;justify-content:center;font-size:26px">🎵</div>`;
+  const isFollowing = state.followed.includes(followTarget), comments = Array.isArray(item.comments) ? item.comments : [], hl = highlightedId === item.id ? "highlighted" : "";
+  const safeFollow = followTarget.replace(/'/g, "\\'");
+  return `<div id="card-${item.id}" class="card ${hl}"><div class="am-top">${avatarHtml}<div class="am-artist-meta"><div>${formatArtistCredit(item.artist)}</div><div class="meta">${item.type.toUpperCase()} • ${prof?.location || "World Musicians Camp"}</div></div><button class="btn-follow ${isFollowing?'following':''}" data-artist="${followTarget}" onclick="toggleFollow('${safeFollow}')" title="${isFollowing?'Following':'Follow'}" aria-label="Follow">${isFollowing ? SVG_ICONS.check : SVG_ICONS.plus}</button></div><div class="am-row">${artHtml}<div class="am-body"><h3>${item.title}</h3><p>${item.desc || ""}</p></div></div>${renderMediaBody(item)}<div class="meta" style="margin-top:8px"><span>${item.downloads}</span><span class="inline-ico">${SVG_ICONS.download}</span><span>•</span><span>${comments.length}</span><span class="inline-ico">${SVG_ICONS.comment}</span></div><div class="row"><button class="icon-btn" onclick="downloadItem(${item.id})" title="Download" aria-label="Download">${SVG_ICONS.download}</button><button class="icon-btn" onclick="toggleShareMenu(${item.id})" title="Share" aria-label="Share">${SVG_ICONS.share}</button><button class="icon-btn" onclick="copyTrackLink(${item.id})" title="Copy Link" aria-label="Copy Link">${SVG_ICONS.copy}</button>${isAdmin ? `<button class="icon-btn danger" onclick="deleteItem(${item.id})" title="Delete" aria-label="Delete">${SVG_ICONS.trash}</button>` : ""}</div>${renderCommentsSection(item)}</div>`;
+}
+
+function renderAll() {
+  if (!currentUser) return;
+  applyThemeAndTextSize();
+  renderNotificationCentre();
+  openShareId = null;
+  const q = document.getElementById("searchBox").value.trim().toLowerCase();
+  const filterFn = m => !q || m.title.toLowerCase().includes(q) || m.artist.toLowerCase().includes(q) || (m.desc||"").toLowerCase().includes(q);
+  document.querySelector("header h1").textContent = "🎵 " + state.settings.siteName;
+  document.querySelector("header p").textContent = state.settings.tagline;
+  document.getElementById("contactDisplay").innerHTML = `Email: <strong>${state.settings.email}</strong> &nbsp; Phone/WhatsApp: <strong>${state.settings.phone}</strong>`;
+  document.getElementById("notifBar").innerHTML = state.notifications.slice(0, 1).map(n => `<div class="notice"><span>${n}</span><button class="icon-btn sm" onclick="state.notifications.shift();saveState();renderAll()" title="Dismiss">${SVG_ICONS.close}</button></div>`).join("");
+  renderArtistProfilePanel();
+  document.getElementById("recentArtistsChips").innerHTML = state.recentArtists.length ? state.recentArtists.map(n => `<button type="button" class="chip" onclick="useRecentArtist('${n.replace(/'/g,"\\'")}')">${n}</button>`).join("") : `<span class="meta">No recently used artists yet.</span>`;
+  const videos = state.media.filter(m => m.type === "video" && filterFn(m)), audios = state.media.filter(m => m.type === "audio" && filterFn(m)), podcasts = state.media.filter(m => m.type === "podcast" && filterFn(m));
+  document.getElementById("videoList").innerHTML = videos.length ? videos.map(m => renderCard(m, false)).join("") : `<p class="empty">No music videos found.</p>`;
+  document.getElementById("audioList").innerHTML = audios.length ? audios.map(m => renderCard(m, false)).join("") : `<p class="empty">No music audios found.</p>`;
+  document.getElementById("podcastList").innerHTML = podcasts.length ? podcasts.map(m => renderCard(m, false)).join("") : `<p class="empty">No podcasts found.</p>`;
+  document.getElementById("adminVideoList").innerHTML = videos.length ? videos.map(m => renderCard(m, true)).join("") : `<p class="empty">No music videos yet.</p>`;
+  document.getElementById("adminAudioList").innerHTML = audios.length ? audios.map(m => renderCard(m, true)).join("") : `<p class="empty">No music audios yet.</p>`;
+  document.getElementById("adminPodcastList").innerHTML = podcasts.length ? podcasts.map(m => renderCard(m, true)).join("") : `<p class="empty">No podcasts yet.</p>`;
+  updatePlayerUI();
+  document.getElementById("listenerProgramsList").innerHTML = state.programs.length ? state.programs.map(p => `<div class="card"><span class="badge">${p.kind.toUpperCase()}</span><h3>${p.title}</h3><p>${p.desc}</p></div>`).join("") : `<p class="empty">No pages or programs added yet.</p>`;
+  document.getElementById("programCount").textContent = state.programs.length;
+  document.getElementById("adminProgramsList").innerHTML = state.programs.length ? state.programs.map(p => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)"><div><span class="badge">${p.kind}</span> <strong style="font-size:13px">${p.title}</strong><div class="meta">${p.desc}</div></div><button class="icon-btn sm danger" onclick="deleteProgram(${p.id})" title="Remove">${SVG_ICONS.trash}</button></div>`).join("") : `<p class="empty">No custom pages yet.</p>`;
+  document.getElementById("artistCount").textContent = state.artists.length;
+  document.getElementById("artistList").innerHTML = state.artists.map(a => `<div style="padding:6px 0;border-bottom:1px solid var(--border)"><span class="am-artist-name" onclick="openArtistProfile('${a.name.replace(/'/g,"\\'")}')">${a.name}</span><span class="meta" style="display:inline"> • 📍 ${a.location || "Location not set"} • ${a.followers || 0} followers</span></div>`).join("");
+  document.getElementById("reportsList").innerHTML = state.reports.length ? state.reports.map(r => `<div class="card"><span class="badge">${r.kind}</span><h3>${r.title}</h3><p>${r.message}</p><p class="meta">${r.type} • ${r.date}</p></div>`).join("") : `<p class="empty">No reports yet.</p>`;
+  document.getElementById("pendingAdminCount").textContent = state.adminRequests.length;
+  document.getElementById("pendingAdminList").innerHTML = state.adminRequests.length ? state.adminRequests.map(r => `<div class="card" style="background:var(--panel-2)"><span class="badge badge-amber">PENDING</span><h3>${r.name}</h3><p>${r.email || r.phone}</p><p class="meta">${r.reason}</p><div class="row"><button class="btn-ok" onclick="approveAdmin(${r.id})">Approve</button><button class="btn2" onclick="rejectAdmin(${r.id})">Reject</button></div></div>`).join("") : `<p class="empty">No pending admin requests.</p>`;
+  const admins = state.users.filter(u => u.role === "admin");
+  document.getElementById("approvedAdminCount").textContent = admins.length;
+  document.getElementById("approvedAdminList").innerHTML = admins.map(u => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)"><div><strong style="font-size:13px">${u.name}</strong> <span class="badge ${u.isStarter?'':'badge-green'}">${u.isStarter?'STARTER':'ADMIN'}</span><div class="meta">${u.email || u.phone}</div></div>${admins.length > 1 ? `<button class="icon-btn sm danger" onclick="removeAdmin('${u.email || u.phone}')" title="Remove">${SVG_ICONS.trash}</button>` : `<span class="meta">★</span>`}</div>`).join("");
+  document.getElementById("setSiteName").value = state.settings.siteName;
+  document.getElementById("setTagline").value = state.settings.tagline;
+  document.getElementById("setEmail").value = state.settings.email;
+  document.getElementById("setPhone").value = state.settings.phone;
+}
+(function init() {
+  syncSeoUrlMeta();
+  applyThemeAndTextSize();
+  setupMediaSessionHandlers();
+  const saved = localStorage.getItem(SESSION_KEY);
+  if (saved) { try { const s = JSON.parse(saved), user = findUserByIdentifier(s.email || s.phone); if (user) { enterApp(user, false); return; } } catch (e) {} }
+  runWelcomeAnimation();
+})();
+</script>
+</body>
+</html>
